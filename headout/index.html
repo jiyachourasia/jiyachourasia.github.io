@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field notes for Headout — Jiya Chourasia</title>
+<meta name="description" content="Jiya Chourasia — notes for the Founders' Office role at Headout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4EDDF; --paper-2:#EDE3D0; --ink:#1E1A15; --ink-soft:#5A5046;
+    --tomato:#D9432B; --cobalt:#2747B8; --green:#5F7F4E; --butter:#F1D06B; --rule:#CDBFA6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.6;
+    background-image:radial-gradient(rgba(30,26,21,.035) 1px, transparent 1px);background-size:4px 4px;
+  }
+  a{color:var(--cobalt)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px}
+  .mono{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+
+  .strip{border-bottom:1.5px solid var(--ink);padding:14px 0}
+  .strip .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .strip span{color:var(--ink-soft)}
+
+  header.hero{padding:72px 0 44px;position:relative}
+  .kicker{color:var(--tomato);margin-bottom:18px;display:block}
+  h1{font-family:"Fraunces",serif;font-weight:800;font-size:clamp(44px,8vw,84px);line-height:.98;letter-spacing:-.02em}
+  h1 em{font-style:italic;font-weight:400;color:var(--cobalt)}
+  .lede{max-width:600px;margin-top:28px;font-size:21px}
+  .lede strong{font-weight:500;background:linear-gradient(transparent 60%, var(--butter) 60%)}
+  .sticker{
+    position:absolute;right:28px;top:84px;background:var(--butter);padding:14px 16px;width:200px;
+    transform:rotate(4deg);font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.5;
+    box-shadow:2px 3px 0 var(--ink);border:1.5px solid var(--ink);
+  }
+  .sticker b{display:block;font-weight:500;margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase}
+
+  section{padding:58px 0;border-top:1.5px dashed var(--rule)}
+  .note-head{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
+  .num{font-family:"Fraunces",serif;font-weight:800;font-size:15px;width:38px;height:38px;flex:none;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;transform:translateY(-4px)}
+  h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(28px,4.4vw,40px);line-height:1.1;letter-spacing:-.01em}
+  h2 em{font-style:italic;font-weight:400}
+  p + p{margin-top:14px}
+
+  /* journey */
+  .journey{margin-top:30px;border:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr)}
+  .step{padding:18px 16px 20px;border-right:1.5px solid var(--ink)}
+  .step:last-child{border-right:none;background:var(--butter)}
+  .step .tag{display:inline-block;padding:2px 7px;color:#fff}
+  .step h3{font-family:"Fraunces",serif;font-size:22px;font-weight:600;margin:8px 0 4px;line-height:1.15}
+  .step p{font-size:16px;line-height:1.45;color:var(--ink-soft)}
+  .t1{background:var(--green)} .t2{background:var(--cobalt)} .t3{background:var(--tomato)} .t4{background:var(--ink)}
+
+  /* proof */
+  .proof{margin-top:26px;border-top:1.5px solid var(--ink)}
+  .proof-row{display:grid;grid-template-columns:240px 1fr;gap:28px;padding:20px 0;border-bottom:1px solid var(--rule)}
+  .proof-row h3{font-family:"Fraunces",serif;font-size:23px;font-weight:600;line-height:1.15}
+  .proof-row p{font-size:17.5px}
+  .proof-row .here{margin-top:8px;font-style:italic;color:var(--ink-soft)}
+  .proof-row .here::before{content:"→ at Headout: ";font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+  .figures{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  .fig{border:1.5px solid var(--ink);background:#fffaf0;padding:16px 18px;box-shadow:2px 2px 0 var(--ink)}
+  .fig:nth-child(1){transform:rotate(-1deg)} .fig:nth-child(3){transform:rotate(1deg)}
+  .fig b{display:block;font-family:"Fraunces",serif;font-weight:800;font-size:38px;line-height:1;color:var(--tomato)}
+  .fig span{display:block;margin-top:8px;font-size:15.5px;line-height:1.35}
+
+  /* story */
+  .story{margin-top:26px;background:#fff8e6;border:1.5px solid var(--ink);padding:24px 26px;transform:rotate(-.4deg);box-shadow:3px 4px 0 var(--cobalt);max-width:720px}
+  .steps{list-style:none;counter-reset:s;margin-top:28px;max-width:720px}
+  .steps li{counter-increment:s;padding:10px 0 10px 40px;position:relative;border-bottom:1px solid var(--rule);font-size:18px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:10px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--tomato)}
+
+  footer{border-top:1.5px solid var(--ink);padding:48px 0 70px;margin-top:20px}
+  footer h2{margin-bottom:14px}
+  .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);padding:11px 16px;background:var(--paper);box-shadow:2px 2px 0 var(--ink);transition:transform .12s, box-shadow .12s}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+  .btn.primary{background:var(--tomato);color:#fff}
+  .sign{font-family:"Fraunces",serif;font-style:italic;font-size:26px;margin-top:34px}
+
+  @media (max-width:760px){
+    body{font-size:18px}
+    .sticker{position:static;transform:rotate(2deg);margin-top:30px;width:auto;max-width:270px}
+    header.hero{padding-top:48px}
+    .journey{grid-template-columns:1fr 1fr}
+    .step:nth-child(2){border-right:none}
+    .step:nth-child(1),.step:nth-child(2){border-bottom:1.5px solid var(--ink)}
+    .proof-row{grid-template-columns:1fr;gap:6px}
+    .figures{grid-template-columns:1fr}
+  }
+
+  .finds{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:start}
+  .card{background:#fff8e6;border:1.5px solid var(--ink);padding:20px 22px;font-size:17.5px}
+  .card.a{transform:rotate(-.6deg);box-shadow:3px 4px 0 var(--green)}
+  .card.b{transform:rotate(.7deg);box-shadow:3px 4px 0 var(--tomato);margin-top:18px}
+  .card .label{display:block;margin-bottom:10px;color:var(--ink-soft)}
+  .card ul{padding-left:18px;margin-top:8px} .card li{margin-bottom:6px}
+  .card code{font-family:"IBM Plex Mono",monospace;background:var(--butter);padding:1px 6px;font-size:14px}
+  .aside{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.55;color:var(--ink-soft);border-left:3px solid var(--tomato);padding:4px 0 4px 14px;margin-top:24px;max-width:640px}
+  .sources{margin-top:40px;font-size:14px;color:var(--ink-soft)}
+  .sources summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .sources ul{margin-top:10px;padding-left:18px}
+  @media (max-width:760px){.finds{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="strip mono">
+  <div class="wrap">
+    <span>Field notes · No. 05</span>
+    <span>For Headout · Founders' Office, Strategy</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="mono kicker">Jiya Chourasia — Bangalore</span>
+    <h1>Head out<br><em>from</em><br>Bangalore.</h1>
+    <p class="lede">
+      Headout sells the part of travel people actually remember: the show, the tour, the day out.
+      <strong>I went looking for a Bengaluru day trip on Headout and couldn't find one</strong>,
+      which felt like a good place to start these notes.
+    </p>
+    <div class="sticker">
+      <b>Read this in 4 min</b>
+      01 · Why Headout<br>
+      02 · A day out from Bengaluru<br>
+      03 · What I'd bring<br>
+      04 · How I work
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="why">
+  <div class="wrap">
+    <div class="note-head"><span class="num">01</span><h2>Why <em>Headout</em></h2></div>
+    <p>Headout is a marketplace for real-life experiences in 100+ cities, and it has been profitable while growing. Experiences are where a trip stops being a booking and becomes a memory, and that's the business I want to learn up close: how supply, pricing and the guest's day actually fit together.</p>
+    <p>The Founders' Office role sits right where those decisions get made, across growth, marketing, product and the guest experience.</p>
+  </div>
+</section>
+
+<section id="bengaluru">
+  <div class="wrap">
+    <div class="note-head"><span class="num">02</span><h2>A day out <em>from Bengaluru</em></h2></div>
+    <p>Headout's India team is in Bengaluru, so I looked at attractions and day trips around the city, the way I'd plan a weekend.</p>
+
+    <div class="finds">
+      <div class="card a">
+        <span class="mono label">What I found on Headout · 2 Dec 2026</span>
+        <ul>
+          <li>India listings are new: Agra, Delhi and Jaipur tours, most tagged <code>NEW</code>.</li>
+          <li>Searches for <code>Bangalore</code>, <code>Bengaluru</code>, <code>Mysore</code> and <code>Wonderla</code> returned no results.</li>
+        </ul>
+      </div>
+      <div class="card b">
+        <span class="mono label">What Bengaluru already books</span>
+        <ul>
+          <li>Theme parks and indoor parks: Wonderla, Snow City.</li>
+          <li>Day trips: Mysore, Nandi Hills sunrise, Bannerghatta.</li>
+          <li>Today these sell on District, Thrillophilia and Klook.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin-top:30px"><b>Questions I'd want answered first</b>, not conclusions:</p>
+    <ol class="steps">
+      <li>Is Bengaluru a city to sell <i>from</i> (locals' weekends and outbound trips) or <i>to</i> (visitors), and which one does Headout care about?</li>
+      <li>Which two or three anchor attractions would make a new city worth opening, and what would it take to sign them?</li>
+      <li>Where would Headout win against District and Thrillophilia: price, curation, or the experience on the day?</li>
+    </ol>
+    <p class="aside">These come from Headout's public search on one day, so I may be missing listings or plans already in motion. I'd like to hear where I've got it wrong.</p>
+  </div>
+</section>
+
+<section id="bring">
+  <div class="wrap">
+    <div class="note-head"><span class="num">03</span><h2>What I'd <em>bring</em></h2></div>
+    <p>About a year at Tap Capital, a lending startup, working directly with the founders.</p>
+
+    <div class="proof">
+      <div class="proof-row">
+        <h3>I turn a first into a playbook.</h3>
+        <div>
+          <p>I owned Tap's first institutional partnership end to end, from sourcing and assessing the partner to its P&amp;L. The operating system I built for it became the playbook for every partnership after.</p>
+          <p class="here">opening a new city or category the first time, so the next one is faster.</p>
+        </div>
+      </div>
+      <div class="proof-row">
+        <h3>I match demand to the right supply.</h3>
+        <div>
+          <p>Every deal from the DSA channel I built went where it fit best: served in-house, or routed to the right partner through a decision engine I built with ChatGPT and Claude across 20+ lenders.</p>
+          <p class="here">a marketplace problem: the right experience for the right guest.</p>
+        </div>
+      </div>
+      <div class="proof-row">
+        <h3>I work close to founders.</h3>
+        <div>
+          <p>I prepared pre-reads, briefing notes and decks, ran investor outreach, and researched 12+ companies to inform strategy.</p>
+          <p class="here">turning founder priorities into launched initiatives.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="figures">
+      <div class="fig"><b>150+</b><span>companies reached a month</span></div>
+      <div class="fig"><b>₹10L+</b><span>revenue in one month from the DSA channel I built</span></div>
+      <div class="fig"><b>20+</b><span>lenders mapped into one decision engine</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="note-head"><span class="num">04</span><h2>How I <em>work</em></h2></div>
+    <div class="story">
+      <p>At Tap Capital I joined a department that had to be built from the ground up. There was no playbook, so I started by reaching out to 150+ companies a month to learn who would respond and which partners would turn into deals.</p>
+      <p>I'm not naturally outgoing. I learned account management by doing it, and within the year partners were coordinating through me because they trusted me to follow through.</p>
+    </div>
+    <ol class="steps">
+      <li>Try an approach.</li>
+      <li>Write down every step.</li>
+      <li>Look at where it could be done better, then do it again.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>I'd like to <em>talk</em>.</h2>
+    <p style="max-width:640px">I'm in Bengaluru and can start immediately.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:jiyachourasia04@gmail.com">Email me</a>
+      <a class="btn" href="Jiya-Chourasia-Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/jiya-chourasia/">LinkedIn</a>
+    </div>
+    <p class="sign">— Jiya</p>
+
+    <details class="sources">
+      <summary>Where these notes come from</summary>
+      <ul>
+        <li><a href="https://job-boards.greenhouse.io/headoutlinkedin/jobs/4616723006">Headout: Founders' Office – Strategy</a></li>
+        <li><a href="https://www.headout.com/">headout.com</a> site search, 2 Dec 2026</li>
+        <li><a href="https://www.district.in/activities/things-to-do-in-bengaluru">District: things to do in Bengaluru</a></li>
+        <li><a href="https://www.thrillophilia.com/cities/bangalore/tags/adventure-day-outs">Thrillophilia: day outs in Bangalore</a></li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+</body>
+</html>
