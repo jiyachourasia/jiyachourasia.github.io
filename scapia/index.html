@@ -69,7 +69,7 @@
     color:var(--ink);opacity:.055;white-space:nowrap;
   }
   .hero .wrap{position:relative;z-index:1}
-  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:56px;align-items:center}
   h1{font-size:clamp(54px,8.4vw,112px);line-height:.95;margin-top:18px}
   h1 .a{color:var(--acc)}
   h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*60ms + 80ms)}
@@ -154,7 +154,12 @@
   .stop.lit .dot{background:var(--acc);border-color:var(--acc)}
   .stop.lit h3{color:var(--acc)}
   .arrival{display:none;margin-top:30px;border-top:2px dashed var(--dk-line);padding-top:28px}
-  .arrival.on{display:block;animation:pop .6s ease}
+  .arrival.on{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;animation:pop .6s ease}
+  .dest{margin:0 16px 0 0;width:210px;text-align:center}
+  .dest img{width:100%;aspect-ratio:3/4;object-fit:cover;border:10px solid #fff;box-shadow:0 24px 50px -24px rgba(0,0,0,.8);transform:rotate(3deg)}
+  .arrival.on .dest img{animation:landin .7s .15s cubic-bezier(.3,1.4,.5,1) both}
+  @keyframes landin{from{opacity:0;transform:rotate(12deg) translateY(30px) scale(.9)}}
+  .dest figcaption{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dk-mute)}
   .arrival h3{font-size:clamp(34px,5vw,56px)}
   .arrival h3 span{color:var(--acc)}
   .arrival p{margin-top:12px;max-width:560px;color:var(--dk-mute)}
@@ -264,6 +269,9 @@
   @keyframes sway{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-5deg)}}
   .credits{margin-top:90px;padding-top:20px;border-top:1px solid var(--dk-line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dk-mute)}
 
+  /* ---------- passport nudge ---------- */
+  .pp-btn.nudge{animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{0%,100%{box-shadow:0 10px 24px -10px rgba(0,0,0,.6),0 0 0 0 rgba(217,64,31,.55)}50%{box-shadow:0 10px 24px -10px rgba(0,0,0,.6),0 0 0 10px rgba(217,64,31,0)}}
   /* ---------- passport ---------- */
   .passport{position:fixed;right:18px;bottom:18px;z-index:20}
   .pp-btn{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px 8px 10px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:0 10px 24px -10px rgba(0,0,0,.6);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:transform .15s}
@@ -285,6 +293,8 @@
 
   @media (max-width:960px){
     .hero-grid,.split{grid-template-columns:1fr}
+    .arrival.on{grid-template-columns:1fr}
+    .dest{width:180px}
     .art{max-width:280px}
     .phone{margin-top:12px}
     .stamp{right:24px;top:auto;bottom:250px}
@@ -350,19 +360,15 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="label">Founders Office · Bengaluru · Can start now</span>
+        <span class="label">Founders Office · Bengaluru</span>
         <h1 aria-label="“The way you spend, changes now.”"><span class="w" style="--i:0">“The</span> <span class="w" style="--i:1">way</span> <span class="w" style="--i:2">you</span> <span class="w a" style="--i:3">spend,</span> <span class="w" style="--i:4">changes</span> <span class="w" style="--i:5">now.”</span></h1>
         <p class="src">— the first line on scapia.cards</p>
-        <p class="lede">Six words, and the whole business is in them: everyday swipes earn coins, and the coins pay for trips. The card gets people in, but the trip is what Scapia really sells. I went through the site, the rates and the fine print. Here is what it adds up to, and one idea I'd pitch.</p>
+        <p class="lede">The card gets people in, but the trip is what Scapia really sells. Below: what a year on the card adds up to, and one idea I'd pitch.</p>
         <div class="cta">
           <a class="btn solid" href="mailto:jiyachourasia04@gmail.com">Email me</a>
-          <a class="text" href="Jiya-Chourasia-Resume.pdf">Resume (PDF)</a>
+          <a class="text" href="Jiya-Chourasia-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
         </div>
       </div>
-      <figure class="art">
-        <img src="../assets/art-wave.jpg" alt="Watercolour painting of a breaking wave, by Jiya" width="340" height="453">
-        <figcaption>A wave I painted. I swim, so the sea is where my coins would go.</figcaption>
-      </figure>
     </div>
 
     <div class="pass-zone">
@@ -412,7 +418,7 @@
         <span class="label">01 · Why Scapia</span>
         <h2>Spending, turned into <span class="a">trips</span></h2>
       </div>
-      <p class="intro">Most travel apps start at the booking. Scapia starts months earlier, with a coffee, a grocery run, a bill, and quietly turns each one into part of a trip. The idea clicks once you watch the coins pile up, so here is one ordinary Bengaluru year on the card, worked out with Scapia's published rates.</p>
+      <p class="intro">Every swipe earns coins, and the coins pay for trips. Tap through a normal year of spending in Bengaluru and see where it gets you. The numbers use Scapia's published rates.</p>
     </div>
 
     <div class="game" id="game">
@@ -436,10 +442,16 @@
       </ol>
 
       <div class="arrival" id="arrival" aria-live="polite">
-        <span class="label">Trip unlocked</span>
-        <h3>Destination: <span>the sea.</span></h3>
-        <p>That's the wave at the top of this page. Four ordinary months turned into a reason to leave, which is the whole idea, and why I'd like to work on it.</p>
-        <button class="again" id="again" type="button">Start the year again</button>
+        <div>
+          <span class="label">Trip unlocked</span>
+          <h3>Destination: <span>the sea.</span></h3>
+          <p>Four months of normal spending paid for a trip.</p>
+          <button class="again" id="again" type="button">Start the year again</button>
+        </div>
+        <figure class="dest">
+          <img src="../assets/art-wave.jpg" alt="Watercolour painting of a breaking wave, by Jiya" width="220" height="293" loading="lazy">
+          <figcaption>Painted by me</figcaption>
+        </figure>
       </div>
     </div>
     <p class="fine">The maths: Scapia's published rates, read Dec 2026. 10% back in coins on card spends (5% on UPI), 5 coins = ₹1, so ₹100 spent on the card earns ₹2 to travel with. Some spend categories don't earn. Prices are examples.</p>
@@ -513,8 +525,8 @@
       </li>
       <li class="row">
         <span class="sq" aria-hidden="true">Cr</span>
-        <div><h3>I read the numbers behind credit</h3><p>I took over the Cross-Sell and FLDG functions and ran the FLDG P&amp;L: revenue, costs, exposure, defaults, claims and payouts, reconciled every month.</p></div>
-        <p class="side"><b>At Scapia</b>a card business with three issuing banks runs on the same language, so I wouldn't need translating.</p>
+        <div><h3>I read the numbers behind credit</h3><p>I took over the Cross-Sell and FLDG functions and ran the FLDG P&amp;L: revenue, costs, exposure, defaults and payouts, reconciled every month.</p></div>
+        <p class="side"><b>At Scapia</b>a card business with three issuing banks (Federal, BOBCARD and Axis) runs on the same language, so I wouldn't need translating.</p>
       </li>
       <li class="row">
         <span class="sq" aria-hidden="true">AI</span>
@@ -581,7 +593,7 @@
           <h2>Let's talk.</h2>
           <div class="links">
             <a class="btn solid" href="mailto:jiyachourasia04@gmail.com">Email me</a>
-            <a class="btn" href="Jiya-Chourasia-Resume.pdf">Resume (PDF)</a>
+            <a class="btn" href="Jiya-Chourasia-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
             <a class="btn" href="https://www.linkedin.com/in/jiya-chourasia/">LinkedIn</a>
           </div>
         </div>
@@ -603,7 +615,7 @@
     </div>
     <p class="pp-done" id="ppDone">You found them all. That's the kind of attention I'd bring. <a href="mailto:jiyachourasia04@gmail.com">Say hello →</a></p>
   </div>
-  <button class="pp-btn" id="ppBtn" type="button" aria-expanded="false" aria-controls="ppPanel"><span class="book" aria-hidden="true">✦</span><span><span id="ppCount">0</span>/3 stamps</span></button>
+  <button class="pp-btn nudge" id="ppBtn" type="button" aria-expanded="false" aria-controls="ppPanel"><span class="book" aria-hidden="true">✦</span><span><span id="ppCount">0</span>/3 stamps found</span></button>
 </div>
 
 <script>
@@ -622,7 +634,7 @@
     ppBtn.classList.remove('bump'); void ppBtn.offsetWidth; ppBtn.classList.add('bump');
     if (got.size === 3) $('#ppDone').classList.add('on');
   }
-  ppBtn.addEventListener('click', () => { const open = ppPanel.classList.toggle('open'); ppBtn.setAttribute('aria-expanded', open); });
+  ppBtn.addEventListener('click', () => { ppBtn.classList.remove('nudge'); const open = ppPanel.classList.toggle('open'); ppBtn.setAttribute('aria-expanded', open); });
   document.addEventListener('click', e => {
     if (!e.target.closest('#passport') && ppPanel.classList.contains('open')) { ppPanel.classList.remove('open'); ppBtn.setAttribute('aria-expanded', false); }
   });
