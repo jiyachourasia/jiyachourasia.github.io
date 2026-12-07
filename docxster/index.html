@@ -571,5 +571,55 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
   .cal.torn .cover{position:absolute;height:440px}
 }
 </style>
+
+<script>
+// Phone only: notes sit under their paragraph, one open at a time; platform cards fold to their heading.
+if (matchMedia('(max-width:760px)').matches) {
+  const after = document.getElementById('after');
+  const list = document.getElementById('notes');
+  after.querySelectorAll('p[data-n]').forEach(p => {
+    const li = list.querySelector(`li[data-n="${p.dataset.n}"]`);
+    if (!li) return;
+    const d = document.createElement('details');
+    d.className = 'inl';
+    d.innerHTML = `<summary>Note ${p.dataset.n}: what changed and why</summary><div>${li.innerHTML.replace(/^<b>\d+<\/b>/, '')}</div>`;
+    p.after(d);
+  });
+  list.style.display = 'none';
+  after.addEventListener('toggle', e => {
+    if (e.target.open) after.querySelectorAll('details.inl[open]').forEach(o => { if (o !== e.target) o.open = false; });
+  }, true);
+  after.querySelectorAll('p[data-n]').forEach(p => p.addEventListener('click', () => {
+    const d = p.nextElementSibling; if (d && d.tagName === 'DETAILS') d.open = !d.open;
+  }));
+  document.querySelectorAll('#dirs .dir').forEach(card => {
+    card.classList.add('fold');
+    const h = card.querySelector('h3');
+    h.setAttribute('role', 'button'); h.tabIndex = 0;
+    const t = () => card.classList.toggle('open');
+    h.addEventListener('click', t);
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+}
+</script>
+<style>
+@media (max-width:760px){
+  details.inl{margin:-2px 0 14px;font-size:14px;line-height:1.45}
+  details.inl summary{display:inline-block;cursor:pointer;list-style:none;background:var(--pink);font-weight:800;font-size:12.5px;padding:4px 10px;transform:rotate(-1deg)}
+  details.inl summary::-webkit-details-marker{display:none}
+  details.inl summary::after{content:" +";}
+  details.inl[open] summary{background:var(--lime)}
+  details.inl[open] summary::after{content:" \2212";}
+  details.inl>div{background:var(--butter);padding:10px 12px;margin-top:6px;box-shadow:2px 4px 10px rgba(60,40,20,.12)}
+  details.inl .src-l{color:var(--red)}
+  .post.after p[data-n]{margin-bottom:6px}
+  .dir.fold>dl{display:none}
+  .dir.fold.open>dl{display:block}
+  .dir.fold h3{margin:0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .dir.fold h3::after{content:"+";font-size:28px;color:var(--ink)}
+  .dir.fold.open h3{margin-bottom:12px}
+  .dir.fold.open h3::after{content:"\2212"}
+}
+</style>
 </body>
 </html>
