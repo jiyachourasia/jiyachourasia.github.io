@@ -44,16 +44,15 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
 
 /* layout pass: no dead space */
 .band{padding:clamp(44px,5vw,72px) 0}
-.hero{padding:44px 0 56px!important}
-.hero h1{font-size:clamp(52px,6.6vw,104px)!important;max-width:none}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;gap:48px;align-items:center;margin-top:20px}
-.hello{margin-top:0}
-.hero-side{min-height:0!important;display:grid!important;grid-template-columns:230px minmax(0,1fr);align-items:start;gap:0}
-.hero-side>img.pol{width:250px!important;margin:10px 0 0 0!important;grid-column:1;grid-row:1}
-.hero-side{padding-top:34px}
-.hero-notes{grid-column:2;grid-row:1;display:grid;gap:0;position:relative;z-index:2}
+.hero{padding:40px 0 64px!important;background:var(--pink) url(img/grid-crumpled.jpg) center/760px!important;background-blend-mode:multiply}
+.hero h1{font-size:clamp(48px,5.8vw,92px)!important;max-width:none;margin-top:22px!important}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:40px;align-items:center;margin-top:0}
+.hello{margin-top:30px}
+.hero-side{min-height:0!important;display:block!important;padding-top:10px}
+.hero-side>img.pol{width:360px!important;margin:0 0 0 50px!important;position:relative;z-index:1}
+.hero-notes{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:0;margin-top:-80px;position:relative;z-index:2}
 .hero-side .note{margin:0!important;max-width:none!important}
-.hero-side .pink{margin:-8px 0 0 30px!important}
+.hero-side .pink{margin:40px 0 0 -14px!important}
 /* s1 */
 .s1-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .s1-top .evi-pics{justify-content:center;padding-top:40px}
@@ -97,9 +96,9 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
 <header class="band hero">
   <div class="wrap">
     <span class="tag">For Steeve, Founder's Office at Docxster</span>
-    <h1 style="margin-top:22px">Docxster has insights. The story <span class="ring">isn't landing<img class="d" src="d/underline-wavy-2.svg" alt=""></span> yet.</h1>
     <div class="hero-grid">
     <div>
+      <h1 style="margin-top:22px">Docxster has insights. The story <span class="ring">isn't landing<img class="d" src="d/underline-wavy-2.svg" alt=""></span> yet.</h1>
       <div class="hello">
         <p>Steeve, you looked at my Scapia page. And to be fair, it was sloppy, with no clear story and no takeaway.</p>
         <p>So this time I started differently. I read what Docxster says about itself, what others say about it, and did what I could first-hand: your videos, Ramzy's posts, your competitors' pages and their reviews.</p>
@@ -163,8 +162,8 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
       <div class="evi-pics">
         <img class="m pol" src="img/li-post-top.jpg" alt="Docxster's LinkedIn post, top" style="width:270px;transform:rotate(-4deg)">
         <img class="m pol" src="img/li-post-bottom.jpg" alt="The same post's bottom: 1 repost, no reactions" style="width:270px;transform:rotate(5deg);margin-left:-50px;margin-top:70px">
-        <img class="tp" src="img/tape1.png" alt="" style="width:90px;left:80px;top:-30px;transform:rotate(8deg)">
-        <img class="tp" src="img/tape3.png" alt="" style="width:90px;left:330px;top:40px;transform:rotate(-14deg)">
+        <img class="tp" src="img/tape1.png" alt="" style="width:90px;left:104px;top:16px;transform:rotate(8deg)">
+        <img class="tp" src="img/tape3.png" alt="" style="width:90px;left:326px;top:86px;transform:rotate(-14deg)">
       </div>
     </div>
     <div class="stats" style="margin-top:40px">
