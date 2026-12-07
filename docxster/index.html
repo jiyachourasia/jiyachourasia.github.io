@@ -41,6 +41,35 @@ img[src$="arrow-squiggle.svg"]{animation:nudge 2.2s ease-in-out infinite}
 img[src$="scissors.svg"]{animation:snip 2.6s ease-in-out infinite}
 img[src$="star-hex-1.svg"]{animation:twinkle 2s ease-in-out infinite .3s}
 img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
+
+/* layout pass: no dead space */
+.band{padding:clamp(44px,5vw,72px) 0}
+.hero{padding:44px 0 56px!important}
+.hero h1{font-size:clamp(52px,6.6vw,104px)!important;max-width:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;gap:40px;align-items:center;margin-top:28px}
+.hello{margin-top:0}
+.hero-side{min-height:0!important;display:flex;align-items:center;gap:0}
+.hero-side>img.pol{flex:0 0 auto;width:250px!important;margin:0 -30px 0 0!important}
+.hero-notes{flex:1;display:grid;gap:0}
+.hero-side .note{margin:0!important;max-width:none!important}
+.hero-side .pink{margin:-8px 0 0 30px!important}
+/* s1 */
+.s1-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.s1-top .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.s1-top .stat .big{font-size:32px}
+.s1-top .evi-pics{justify-content:center}
+.s1-bot{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2.25fr);gap:30px;align-items:center;margin-top:44px}
+.s1-bot .proof{margin-top:0}
+/* s4 */
+.s4 .top{max-width:none!important;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:44px;align-items:center}
+.g2{background:var(--paper);color:var(--ink);padding:24px 26px;border-radius:8px;transform:rotate(2deg);box-shadow:6px 8px 0 var(--pink)}
+.g2 .big{font-family:"Cherry Bomb One",sans-serif;font-size:64px;line-height:1;color:var(--red)}
+.g2 p{color:var(--ink)!important;margin:10px 0 0;font-size:15.5px}
+/* closing */
+.close{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;align-items:center}
+.close .recap{margin:0}
+.s3 .lead{gap:28px}
+.cal{margin-top:28px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -64,10 +93,11 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
 .tag{display:inline-block;background:var(--lime);padding:2px 10px;border-radius:99px;font-weight:600;font-size:14px}
 </style>
 <header class="band hero">
-  <div class="wrap hero-grid">
+  <div class="wrap">
+    <span class="tag">For Steeve, Founder's Office at Docxster</span>
+    <h1 style="margin-top:22px">Docxster has insights. The story <span class="ring">isn't landing<img class="d" src="d/underline-wavy-2.svg" alt=""></span> yet.</h1>
+    <div class="hero-grid">
     <div>
-      <span class="tag">For Steeve, Founder's Office at Docxster</span>
-      <h1 style="margin-top:22px">Docxster has insights. The story <span class="ring">isn't landing<img class="d" src="d/underline-wavy-2.svg" alt=""></span> yet.</h1>
       <div class="hello">
         <p>Steeve, you looked at my Scapia page. And to be fair, it was sloppy, with no clear story and no takeaway.</p>
         <p>So this time I started differently. I read what Docxster says about itself, what others say about it, and did what I could first-hand: your videos, Ramzy's posts, your competitors' pages and their reviews.</p>
@@ -77,16 +107,17 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
       <img class="m pol" src="img/containers-orange.jpg" alt="Stacked shipping containers" style="width:300px;transform:rotate(-6deg);margin:-30px 0 0 -40px;z-index:1">
       <img class="tp" src="img/tape2.png" alt="" style="width:110px;left:70px;top:-48px;transform:rotate(-12deg)">
       <img class="d" src="d/tape.svg" alt="" style="width:110px;right:110px;top:6px;transform:rotate(8deg);z-index:2">
-      <div class="note">
+      <div class="hero-notes"><div class="note">
         <img class="w m" src="d/word-i-noticed.svg" alt="I noticed,">
         <strong>I would solve it by speaking to the correct audience, using the right channels, in plain language.</strong>
       </div>
       <div class="note pink">
         <span class="kicker" style="color:var(--ink)">On this page</span>
         1. Two audiences<br>2. One post, before and after<br>3. Where brokers are: January 2027<br>4. The platform threat
-      </div>
+      </div></div>
       <img class="d" src="d/arrow-squiggle.svg" alt="" style="width:96px;left:-30px;top:120px;transform:rotate(160deg)">
       <img class="d" src="d/stars-small.svg" alt="" style="width:64px;right:6px;bottom:20px">
+    </div>
     </div>
   </div>
 </header>
@@ -120,6 +151,8 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
 <section class="band s1 tex-grid" id="s1">
   <div class="wrap">
     <h2>1. Docxster is talking to two audiences at once</h2>
+    <div class="s1-top">
+      <div>
     <p>The research report and guides speak to finance and operations leaders across the US, UK and Canada. The blog, the sales calls and Ramzy's posts speak to US customs brokers. Your featured video still shows the older, general tool.</p>
     <p>The insight is there. Ramzy's posts come straight from broker calls, and they're sharp. But the reach isn't.</p>
     <div class="stats">
@@ -127,8 +160,8 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
       <div class="note stat" style="--r:1.5deg;background:var(--pink)"><div class="big" style="color:var(--ink)">about 3</div>likes a post on the company page<small style="color:var(--ink)">3,230 followers</small></div>
       <div class="note stat" style="--r:-1deg;background:#fff"><div class="big" style="color:var(--ink)">~50%</div>drop in views across all of LinkedIn, so it isn't all on Docxster<small>van der Blom, Algorithm Insights 2025</small></div>
     </div>
-    <div class="evi">
       <div class="evi-txt"><span class="kicker">The post I rewrote below, as of 7 Dec 2026, three days after it went up</span><p>A long post full of customs terms, one AI-made chart, one repost, no reactions yet.</p></div>
+      </div>
       <div class="evi-pics">
         <img class="m pol" src="img/li-post-top.jpg" alt="Docxster's LinkedIn post, top" style="width:270px;transform:rotate(-4deg)">
         <img class="m pol" src="img/li-post-bottom.jpg" alt="The same post's bottom: 1 repost, no reactions" style="width:270px;transform:rotate(5deg);margin-left:-50px;margin-top:70px">
@@ -136,11 +169,13 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
         <img class="tp" src="img/tape3.png" alt="" style="width:90px;left:330px;top:40px;transform:rotate(-14deg)">
       </div>
     </div>
-    <p style="margin-top:34px">But competitors with smaller audiences show proof. Docxster has the biggest audience of the three and the least proof on display.</p>
+    <div class="s1-bot">
+    <p style="margin:0">But competitors with smaller audiences show proof. Docxster has the biggest audience of the three and the least proof on display.</p>
     <div class="proof">
       <div class="card"><h3>Amari</h3><ul><li>About 1K followers</li><li>A licensed broker's quote on the page</li><li>Funding shown: $4.5M</li></ul><img class="d" src="d/tick.svg" alt="" style="width:40px;right:14px;top:14px"></div>
       <div class="card"><h3>Gaia Dynamics</h3><ul><li>CEO has 2,691 followers</li><li>A Forbes feature, a podcast</li><li>A well-known industry veteran</li></ul><img class="d" src="d/tick.svg" alt="" style="width:40px;right:14px;top:14px"></div>
       <div class="card" style="border-color:var(--red)"><h3>Docxster</h3><ul><li>Biggest audience: 3,230 and 7,225</li><li>Customer logos, no quotes</li><li>Little proof on display</li></ul><img class="d" src="d/underline-double.svg" alt="" style="width:150px;left:36px;bottom:2px"><img class="d" src="d/magnifier.svg" alt="" style="width:92px;right:-46px;bottom:-40px;transform:rotate(-12deg)"></div>
+    </div>
     </div>
   </div>
 </section>
@@ -345,9 +380,10 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
       <div>
         <h2>4. The platform threat</h2>
         <p>You'll know this better than I do. From the outside, here's what I can see.</p>
-        <p>Descartes, which owns NetCHB, added AI document reading to its customs software in August 2026. Its users already praise its automated data entry, and it scores 4.4 out of 5 from 141 reviews on G2. For many brokers, the platform they already pay for does Docxster's core job well enough.</p>
         <p>I can see three directions, and I don't know which is right without knowing more. Here's what I'd want to ask.</p>
       </div>
+      <div class="g2"><div class="big">4.4 / 5</div><b>Descartes on G2, 141 reviews</b>
+        <p>Descartes, which owns NetCHB, added AI document reading to its customs software in August 2026. Its users already praise its automated data entry. For many brokers, the platform they already pay for does Docxster's core job well enough.</p></div>
     </div>
     <div class="dirs" id="dirs"></div>
   </div>
@@ -372,8 +408,8 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
 <footer class="band" style="background:var(--red);color:var(--black)"><style>footer a{text-decoration-color:var(--black)}</style>
   <div class="wrap">
     <div class="close">
+      <p class="recap">Docxster has insights, but the story isn't landing. I would solve it by speaking to the correct audience, using the right channels, in plain language.</p>
       <div>
-        <p class="recap">Docxster has insights, but the story isn't landing. I would solve it by speaking to the correct audience, using the right channels, in plain language.</p>
         <h2>I'd like to work on problems like these with you</h2>
         <p>As your associate. Happy to walk you through any of it.</p>
         <div class="contact">
