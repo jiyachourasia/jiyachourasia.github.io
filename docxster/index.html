@@ -48,9 +48,9 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
 .hero h1{font-size:clamp(52px,6.6vw,104px)!important;max-width:none}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;gap:40px;align-items:center;margin-top:28px}
 .hello{margin-top:0}
-.hero-side{min-height:0!important;display:flex;align-items:center;gap:0}
-.hero-side>img.pol{flex:0 0 auto;width:250px!important;margin:0 -30px 0 0!important}
-.hero-notes{flex:1;display:grid;gap:0}
+.hero-side{min-height:0!important;display:grid!important;grid-template-columns:230px minmax(0,1fr);align-items:start;gap:0}
+.hero-side>img.pol{width:250px!important;margin:10px 0 0 0!important;grid-column:1;grid-row:1}
+.hero-notes{grid-column:2;grid-row:1;display:grid;gap:0;position:relative;z-index:2}
 .hero-side .note{margin:0!important;max-width:none!important}
 .hero-side .pink{margin:-8px 0 0 30px!important}
 /* s1 */
