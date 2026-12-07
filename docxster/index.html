@@ -56,9 +56,10 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
 .hero-side .pink{margin:-8px 0 0 30px!important}
 /* s1 */
 .s1-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.s1-top .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.s1-top .stat .big{font-size:32px}
 .s1-top .evi-pics{justify-content:center}
+.zoom{position:relative;margin-top:14px;background:#fff;padding:8px;box-shadow:4px 6px 0 var(--red);transform:rotate(-1.5deg);max-width:340px}
+.zoom img{display:block;width:100%}
+.zoom span{position:absolute;right:-10px;bottom:-16px;background:var(--red);color:#fff;font-weight:800;font-size:12.5px;padding:3px 9px;transform:rotate(3deg)}
 .s1-bot{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2.25fr);gap:30px;align-items:center;margin-top:44px}
 .s1-bot .proof{margin-top:0}
 /* s4 */
@@ -106,7 +107,7 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
     </div>
     <div class="hero-side">
       <img class="m pol" src="img/containers-orange.jpg" alt="Stacked shipping containers" style="width:300px;transform:rotate(-6deg);margin:-30px 0 0 -40px;z-index:1">
-      <img class="tp" src="img/tape2.png" alt="" style="width:110px;left:70px;top:-48px;transform:rotate(-12deg)">
+      <img class="tp" src="img/tape2.png" alt="" style="width:100px;left:80px;top:24px;transform:rotate(-12deg);z-index:3">
       <img class="d" src="d/tape.svg" alt="" style="width:110px;right:110px;top:6px;transform:rotate(8deg);z-index:2">
       <div class="hero-notes"><div class="note">
         <img class="w m" src="d/word-i-noticed.svg" alt="I noticed,">
@@ -156,12 +157,8 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
       <div>
     <p>The research report and guides speak to finance and operations leaders across the US, UK and Canada. The blog, the sales calls and Ramzy's posts speak to US customs brokers. Your featured video still shows the older, general tool.</p>
     <p>The insight is there. Ramzy's posts come straight from broker calls, and they're sharp. But the reach isn't.</p>
-    <div class="stats">
-      <div class="note stat" style="--r:-2deg"><div class="big">2 to 8</div>reactions a post on Ramzy's profile<small>7,225 followers</small></div>
-      <div class="note stat" style="--r:1.5deg;background:var(--pink)"><div class="big" style="color:var(--ink)">about 3</div>likes a post on the company page<small style="color:var(--ink)">3,230 followers</small></div>
-      <div class="note stat" style="--r:-1deg;background:#fff"><div class="big" style="color:var(--ink)">~50%</div>drop in views across all of LinkedIn, so it isn't all on Docxster<small>van der Blom, Algorithm Insights 2025</small></div>
-    </div>
-      <div class="evi-txt"><span class="kicker">The post I rewrote below, as of 7 Dec 2026, three days after it went up</span><p>A long post full of customs terms, one AI-made chart, one repost, no reactions yet.</p></div>
+      <div class="evi-txt"><span class="kicker">The post I rewrote below, as of 7 Dec 2026, three days after it went up</span><p>A long post full of customs terms, one AI-made chart, one repost, no reactions yet.</p>
+        <div class="zoom"><img src="img/li-zoom.jpg" alt="Close-up of the post: 1 repost, no likes"><span>zoomed in: 1 repost, 0 likes</span></div></div>
       </div>
       <div class="evi-pics">
         <img class="m pol" src="img/li-post-top.jpg" alt="Docxster's LinkedIn post, top" style="width:270px;transform:rotate(-4deg)">
@@ -169,6 +166,11 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
         <img class="tp" src="img/tape1.png" alt="" style="width:90px;left:80px;top:-30px;transform:rotate(8deg)">
         <img class="tp" src="img/tape3.png" alt="" style="width:90px;left:330px;top:40px;transform:rotate(-14deg)">
       </div>
+    </div>
+    <div class="stats" style="margin-top:40px">
+      <div class="note stat" style="--r:-2deg"><div class="big">2 to 8</div>reactions a post on Ramzy's profile<small>7,225 followers</small></div>
+      <div class="note stat" style="--r:1.5deg;background:var(--pink)"><div class="big" style="color:var(--ink)">about 3</div>likes a post on the company page<small style="color:var(--ink)">3,230 followers</small></div>
+      <div class="note stat" style="--r:-1deg;background:#fff"><div class="big" style="color:var(--ink)">~50%</div>drop in views across all of LinkedIn, so it isn't all on Docxster<small>van der Blom, Algorithm Insights 2025</small></div>
     </div>
     <div class="s1-bot">
     <p style="margin:0">But competitors with smaller audiences show proof. Docxster has the biggest audience of the three and the least proof on display.</p>
@@ -325,9 +327,9 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
         <div class="cut"><img class="s m" src="d/scissors.svg" alt=""><img class="l m" src="d/dashed-line.svg" alt=""><img class="t m" src="d/word-tear-here.svg" alt=""></div>
         <div class="mid"><img class="m" src="d/word-january-2027.svg" alt="January 2027"><p class="big">5 dates. 1 playbook.</p><p>Click to tear the page</p></div>
         <img class="d" src="d/paperclip-1.svg" alt="" style="width:46px;left:4%;top:-18px;transform:rotate(-10deg);z-index:3">
-        <img class="d" src="d/paperclip-2.svg" alt="" style="width:40px;right:6%;top:30%;transform:rotate(14deg);z-index:3">
+        <img class="d" src="d/paperclip-2.svg" alt="" style="width:36px;right:22%;top:calc(36% - 26px);transform:rotate(14deg);z-index:3">
         <img class="d" src="d/star-hex-1.svg" alt="" style="width:54px;left:20%;top:40%">
-        <img class="d" src="d/exclamation.svg" alt="" style="width:26px;left:63%;bottom:5%;transform:rotate(10deg)">
+        <img class="d" src="d/exclamation.svg" alt="" style="width:16px;left:calc(42% + 270px);bottom:5%;transform:rotate(10deg);z-index:3">
         <img class="d" src="d/arrow-curve.svg" alt="" style="width:90px;right:20%;top:68%;transform:rotate(200deg)">
         <img class="d" src="d/pin.svg" alt="" style="width:40px;left:12%;bottom:26%">
         <span class="peek" style="background:var(--pink);left:7%;top:38%;transform:rotate(-7deg)">5 Jan · Your webinar</span>
@@ -496,7 +498,7 @@ img[src$="magnifier.svg"]{animation:scan 4s ease-in-out infinite}
 <script>
 {
   // Final doodle layout, set by Jiya
-  const L={"tape-1":{"left":-462,"top":-85,"w":97,"r":-22,"hide":true},"arrow-squiggle-1":{"left":-106,"top":219,"w":121,"r":140,"hide":false},"stars-small-1":{"left":-91,"top":552,"w":64,"r":5,"hide":false},"tick-2":{"left":172,"top":22,"w":28,"r":0},"tick-1":{"left":166,"top":23,"w":25,"r":0},"magnifier-1":{"left":116,"top":150,"w":92,"r":-12},"word-plain-words-1":{"left":101,"top":-25,"w":150,"r":1},"envelope-1":{"left":154,"top":367,"w":28,"r":10},"paper-plane-1":{"left":221,"top":-42,"w":80,"r":-8},"pin-1":{"left":564,"top":154,"w":58,"r":0,"hide":false},"star-bold-1":{"left":-2,"top":6,"w":45,"r":0},"underline-double-1":{"left":-451,"top":-178,"w":134,"r":0},"underline-wavy-2-1":{"left":-76,"top":539,"w":248,"r":0,"hide":true},"word-january-2027-1":{"left":-1,"top":-80,"w":392,"r":0},"word-i-noticed-1":{"left":-8,"top":-9,"w":120,"r":-5,"hide":false},"paperclip-1-1":{"left":26,"top":332,"w":46,"r":-10,"hide":false},"exclamation-1":{"left":544,"top":266,"w":14,"r":10,"hide":false},"star-hex-1-1":{"left":57,"top":396,"w":29,"r":0,"hide":false},"arrow-curve-1":{"left":535,"top":533,"w":90,"r":200,"hide":false},"scissors-1":{"left":0,"top":0,"w":81,"r":0,"hide":false},"word-jiya-1":{"left":-9,"top":4,"w":97,"r":0,"hide":false},"paperclip-2-1":{"left":32,"top":672,"w":40,"r":14,"hide":false}};
+  const L={"tape-1":{"left":-462,"top":-85,"w":97,"r":-22,"hide":true},"arrow-squiggle-1":{"left":-106,"top":219,"w":121,"r":140,"hide":false},"stars-small-1":{"left":-91,"top":552,"w":64,"r":5,"hide":false},"tick-2":{"left":172,"top":22,"w":28,"r":0},"tick-1":{"left":166,"top":23,"w":25,"r":0},"magnifier-1":{"left":116,"top":150,"w":92,"r":-12},"word-plain-words-1":{"left":101,"top":-25,"w":150,"r":1},"envelope-1":{"left":154,"top":367,"w":28,"r":10},"paper-plane-1":{"left":221,"top":-42,"w":80,"r":-8},"pin-1":{"left":564,"top":154,"w":58,"r":0,"hide":false},"star-bold-1":{"left":-2,"top":6,"w":45,"r":0},"underline-double-1":{"left":-451,"top":-178,"w":134,"r":0},"underline-wavy-2-1":{"left":-76,"top":539,"w":248,"r":0,"hide":true},"word-january-2027-1":{"left":-1,"top":-80,"w":392,"r":0},"word-i-noticed-1":{"left":-8,"top":-9,"w":120,"r":-5,"hide":false},"paperclip-1-1":{"left":26,"top":332,"w":46,"r":-10,"hide":false},"star-hex-1-1":{"left":57,"top":396,"w":29,"r":0,"hide":false},"arrow-curve-1":{"left":535,"top":533,"w":90,"r":200,"hide":false},"scissors-1":{"left":0,"top":0,"w":81,"r":0,"hide":false},"word-jiya-1":{"left":-9,"top":4,"w":97,"r":0,"hide":false}};
   const seen={};
   document.querySelectorAll('img.d,img.m').forEach(el=>{
     const n=el.getAttribute('src').split('/').pop().replace('.svg','');seen[n]=(seen[n]||0)+1;
