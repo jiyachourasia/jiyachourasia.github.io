@@ -15,29 +15,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#171717;--card:#252525;--ink:#f5f5f5;--mute:#b4b4b4;--lime:#acf55d;--yel:#ffdd00;--blue:#81b2fe;--coral:#ff4948;--green:#06b860;--lav:#a49cf1;--pink:#f453c7;--teal:#62d9c6}
+/* One screen per section, snapping like slides. One sticker of Jiya lives in the bottom-right corner,
+   changes with each screen and reacts in the game; the screen edge hides its flat cut. */
+:root{color-scheme:dark;--bg:#171717;--card:#252525;--ink:#f5f5f5;--mute:#b4b4b4;--lime:#acf55d;--yel:#ffdd00;--blue:#81b2fe;--coral:#ff4948;--green:#06b860;--lav:#a49cf1;--teal:#62d9c6;--side:clamp(0px,24vw,340px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html{scroll-snap-type:y mandatory}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1;margin:0;letter-spacing:.01em}
-h1{font-size:clamp(44px,8vw,84px)}h2{font-size:clamp(38px,6vw,64px);margin-bottom:16px}h3{font-size:28px}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
-p{margin:0 0 12px}a{color:var(--lime)}
+h1{font-size:clamp(44px,7vw,84px)}h2{font-size:clamp(36px,5vw,60px);margin-bottom:10px}h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:6px}
+p{margin:0 0 10px}a{color:var(--lime)}
 button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
-.stk{display:block;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
-.typed{min-height:1em}
-html.locked body>section{display:none}
-.box{border-radius:24px;padding:clamp(20px,3vw,32px);color:var(--bg);background:var(--c);box-shadow:0 10px 0 color-mix(in srgb,var(--c) 45%,#000),0 22px 40px rgba(0,0,0,.55)}
-/* stickers: pop out of their box, flat cut edges tucked behind a box edge */
-.box{position:relative}
-.pop{position:absolute;right:var(--x,5%);bottom:0;width:var(--w,36%);clip-path:inset(-100vh -100vw 0 -100vw);z-index:3;pointer-events:none}
-.pop img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
-.peek{display:block;height:100%;width:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
-.pop img{transform:translateY(8%) rotate(var(--r,0deg));transform-origin:50% 100%}
-.popbox{padding-right:44%!important;min-height:240px}
-.peekwrap{position:relative}
-.peekwrap>.peek{position:absolute;z-index:1;bottom:calc(100% - 64px);right:7%;height:var(--ph,220px);width:auto;transform:rotate(var(--r,0deg));transform-origin:50% 100%}
-.peekwrap>:not(.peek){position:relative;z-index:2}
-@media(max-width:599px){.popbox{padding-right:20px!important;padding-bottom:20px!important}.popbox .pop{position:relative;right:auto;width:min(82%,320px);margin:14px 0 -20px auto}.peekwrap>.peek{height:var(--phm,170px)}}
+.screen{min-height:100svh;scroll-snap-align:start;display:flex;align-items:center;padding:clamp(28px,4vh,56px) max(5vw,16px)}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-right:var(--side)}
+.box{border-radius:22px;padding:clamp(18px,2.4vw,28px);color:var(--bg);background:var(--c);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 45%,#000),0 18px 36px rgba(0,0,0,.5)}
+.btn{min-height:46px;border:0;border-radius:999px;padding:0 20px;font-weight:800;background:var(--lime);color:var(--bg);display:inline-flex;align-items:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--mute);border:2px solid #3a3a3a}
+.muted{color:var(--mute)}
+html.locked body>section:not(.gate){display:none}
+#me{position:fixed;right:clamp(8px,3vw,48px);bottom:0;z-index:20;height:clamp(120px,min(30svh,18vw),280px);pointer-events:none}
+#say{position:absolute;right:18%;bottom:calc(100% - 4px);white-space:nowrap;background:var(--ink);color:var(--bg);font:800 14px/1.2 Inter,sans-serif;padding:8px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 6px 14px rgba(0,0,0,.45);transform-origin:100% 100%;transition:opacity .15s,transform .15s}
+#me.out #say,#me.hush #say{opacity:0;transform:scale(.6)}
+#me.in #say{animation:bub .32s cubic-bezier(.3,1.5,.5,1) .38s backwards}#me.talk #say{animation:bub .3s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes bub{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+#me img{height:100%;width:auto;display:block;transform:translateY(7%) rotate(-3deg);transform-origin:50% 100%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.55));transition:transform .3s cubic-bezier(.55,0,.8,.3),opacity .3s}
+#me.out img{transform:translate(75%,85%) rotate(20deg);opacity:0}
+#me.in img{animation:swin .5s cubic-bezier(.2,1.25,.45,1)}
+@keyframes swin{from{transform:translate(75%,85%) rotate(20deg);opacity:0}to{transform:translateY(7%) rotate(-3deg);opacity:1}}
+@media(max-width:899px){:root{--side:0px}#me{height:clamp(90px,13svh,115px)}#say{font-size:12px;padding:6px 10px;right:calc(100% + 4px);bottom:45%}.screen{padding-bottom:max(15svh,125px)}}
+@media(max-height:620px),(max-width:599px){html{scroll-snap-type:y proximity}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -45,160 +50,154 @@ html.locked body>section{display:none}
 <script>document.documentElement.classList.add("locked")</script>
 
 <style>
-.gate{min-height:100svh;display:grid;align-items:center}
-.gatebox{--c:var(--lime);height:clamp(240px,34vw,330px);margin-top:clamp(120px,14vw,190px)}
-.gate .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;width:100%}
-.gate h1{color:var(--lime);margin-bottom:14px}
-.gate p{color:var(--mute);font-size:17px;max-width:44ch}
-.zip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,380px);aspect-ratio:1;touch-action:none;user-select:none;margin:22px 0 14px}
-.cell{position:relative;background:var(--card);border-radius:14px;display:grid;place-items:center;font:800 22px Inter,sans-serif;color:var(--bg);transition:background .12s}
+.gate h1{color:var(--lime);margin-bottom:10px}
+.gate p{max-width:40ch;font-size:17px}
+.zip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,340px,46svh);aspect-ratio:1;touch-action:none;user-select:none;margin:18px 0 12px}
+.cell{background:var(--card);border-radius:14px;display:grid;place-items:center;font:800 20px Inter,sans-serif;color:var(--bg);transition:background .12s}
 .cell.on{background:var(--yel)}
-.cell .n{width:52%;aspect-ratio:1;border-radius:50%;background:var(--ink);display:grid;place-items:center;font-size:clamp(16px,3vw,22px)}
+.cell .n{width:52%;aspect-ratio:1;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 .cell.on .n{background:var(--bg);color:var(--yel)}
 .zip.done .cell{background:var(--lime)}.zip.done .cell .n{color:var(--lime)}
-.zrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{min-height:48px;border:0;border-radius:999px;padding:0 22px;font-weight:800;background:var(--lime);color:var(--bg);display:inline-flex;align-items:center;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--mute);border:2px solid #3a3a3a}
+.zrow{display:flex;gap:10px;flex-wrap:wrap}
 .zmsg{font-weight:700;color:var(--yel);min-height:1.5em;margin-top:10px}
-
-@media(max-width:760px){.gate .wrap{grid-template-columns:1fr}.gatebox{order:-1;height:170px;margin-top:150px}.gatebox .pop{width:min(62%,250px)!important;right:50%!important;transform:translateX(50%)}}
 </style>
-<header class="band gate"><div class="wrap">
-  <div>
-    <h1 class="typed">Solve this to unlock me</h1>
-    <p>Draw one line from 1 to 4 that passes through every square. Drag, or tap square by square.</p>
-    <div class="zip" id="zip" aria-label="Zip puzzle, 4 by 4"></div>
-    <div class="zrow"><button class="btn ghost" id="zreset">Start over</button><button class="btn ghost" id="zskip">Skip it (I won't tell)</button></div>
-    <div class="zmsg" id="zmsg" aria-live="polite"></div>
-  </div>
-  <div class="box gatebox"><div class="pop" style="--w:86%;--x:50%;transform:translateX(50%);--r:-6deg"><img style="transform:translateY(14%) rotate(-6deg)" src="s/gate.webp" alt="Jiya holding two bouquets of sunflowers, pouting"></div></div>
-</div></header>
+<section class="screen gate" id="gate"><div class="wrap">
+  <h1 class="typed">Solve this to unlock me</h1>
+  <p class="muted">Draw one line from 1 to 4 that passes through every square. Drag, or tap square by square.</p>
+  <div class="zip" id="zip" aria-label="Zip puzzle, 4 by 4"></div>
+  <div class="zrow"><button class="btn ghost" id="zreset" type="button">Start over</button><button class="btn ghost" id="zskip" type="button">Skip it (I won't tell)</button></div>
+  <div class="zmsg" id="zmsg" aria-live="polite"></div>
+</div></section>
 
 <style>
-.hi .box{--c:var(--yel)}
-.hi .wrapx{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:center}
-.hi p{font-size:clamp(18px,2vw,21px);font-weight:500;max-width:52ch}
-
-@media(max-width:760px){.hi .box{grid-template-columns:1fr}}
+.hi .box{--c:var(--yel);max-width:820px}
+.hi h2{font-size:clamp(40px,6vw,72px)}
+.hi p{font-size:clamp(17px,1.7vw,20px);font-weight:500;max-width:52ch}
 </style>
-<section class="band hi" id="hello"><div class="wrap peekwrap" style="margin-top:170px;--ph:200px;--phm:150px;--r:-4deg"><img class="peek" src="s/peace.webp" alt="Jiya in pixel sunglasses, making a peace sign" style="right:5%"><div class="box">
-  <div>
-    <h2>Hi Sudhanshu, Mohan and Sushant</h2>
-    <p><b>I'm Jiya, and I want to be your Founder's Office Associate.</b> The person at Matiks who picks things up fast and doesn't let the small ones fall through the cracks.</p>
-    <p>You're shipping fast, and players clearly love it. So I went looking for what might be slipping while you do.</p>
-  </div>
+<section class="screen hi" id="hello" data-me="peace"><div class="wrap"><div class="box">
+  <h2>Hi Sudhanshu, Mohan and Sushant</h2>
+  <p><b>I'm Jiya, and I want to be your Founder's Office Associate.</b> The person at Matiks who picks things up fast and doesn't let the small ones fall through the cracks.</p>
+  <p>You're shipping fast, and players clearly love it. So I went looking for what might be slipping while you do.</p>
 </div></div></section>
 
 <style>
-.stalk .top{margin-bottom:0}
-
-.stalk .say{font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1.25}
-.stalk .say small{display:block;font-size:16px;font-weight:500;color:var(--mute);margin-top:8px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.cards{gap:22px}.cards article{display:flex;flex-direction:column;gap:10px}
-.cards .help{margin-top:auto;padding-top:12px;border-top:2px solid rgba(23,23,23,.2);font-weight:600}
-.cards h3{font-size:30px;margin-bottom:8px}.cards p{margin:0;font-weight:500}
+.stalk .say{font-size:clamp(18px,2vw,24px);font-weight:700;margin:0 0 4px}
+.stalk .ps{font-size:15px;max-width:70ch;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards article{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.cards p{margin:0;font-weight:500}
+.cards .help{margin-top:auto;padding-top:10px;border-top:2px solid rgba(23,23,23,.2);font-weight:600}
 .cards a{color:var(--bg);font-weight:700;font-size:14px}
-@media(max-width:800px){.stalk .top,.cards{grid-template-columns:1fr}}
+@media(max-width:899px){.cards{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px}.cards article{scroll-snap-align:start}}
 </style>
-<section class="band stalk"><div class="wrap">
-  <div class="top">
-    <div>
-      <h2>So, I stalked all three of you</h2>
-      <p class="say">On LinkedIn, mostly.<small>P.S. I wouldn't be alarmed. It was for research purposes only. Here's what you've been up to, and where I'd take things off your plate:</small></p>
-    </div>
-  </div>
-  <div class="peekwrap" style="margin-top:170px;--ph:230px;--phm:180px;--r:-4deg"><img class="peek" style="right:2%;bottom:calc(100% - 90px)" src="s/stalk.webp" alt="Jiya side-eyeing the camera with a pout"><div class="cards">
-    <article class="box" style="--c:var(--lime)"><h3>$10M and a ticket to the US</h3><p>A pre-Series A led by General Catalyst, with the US as the first stop.</p><p><a href="https://techcrunch.com/2026/10/26/matiks-raises-10m-to-expand-its-math-and-puzzle-gaming-platform/" target="_blank" rel="noopener">TechCrunch</a></p><p class="help"><b>Where I'd help:</b> US launch legwork, investor updates and founder pre-reads, so you three stay on building.</p></article>
+<section class="screen stalk" data-me="oops"><div class="wrap">
+  <h2>So, I stalked all three of you</h2>
+  <p class="say">On LinkedIn, mostly.</p>
+  <p class="ps muted">P.S. I wouldn't be alarmed. It was for research purposes only. Here's what you've been up to, and where I'd take things off your plate:</p>
+  <div class="cards">
+    <article class="box" style="--c:var(--lime)"><h3>$10M and a ticket to the US</h3><p>A pre-Series A led by General Catalyst, with the US as the first stop. <a href="https://techcrunch.com/2026/10/26/matiks-raises-10m-to-expand-its-math-and-puzzle-gaming-platform/" target="_blank" rel="noopener">TechCrunch</a></p><p class="help"><b>Where I'd help:</b> US launch legwork, investor updates and founder pre-reads, so you three stay on building.</p></article>
     <article class="box" style="--c:var(--lav)"><h3>Title sponsor in Kolkata</h3><p>Your name on the World Sudoku &amp; Puzzle Championships 2026, 11 to 18 October.</p><p class="help"><b>Where I'd help:</b> the after-event loop: winner lists, prize shipping and a follow-up to every winner, so nobody's still waiting in October.</p></article>
     <article class="box" style="--c:var(--teal)"><h3>Charging is finally on</h3><p>After three months stuck on a payment gateway's KYC. Mohan, that post was painful to read.</p><p class="help"><b>Where I'd help:</b> the Pro rollout's loose ends: checking every promised reward against the new rules, and one tracker for every vendor, approval and deadline in flight.</p></article>
-  </div></div>
+  </div>
 </div></section>
 
 <style>
+.play .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(18px,3vw,36px);align-items:center}
 .play h2{color:var(--coral)}
-.intro{color:var(--mute);font-size:17px;max-width:62ch;margin-bottom:22px}
-.arena{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}
-.rcard{box-shadow:0 10px 0 rgba(0,0,0,.45),0 22px 40px rgba(0,0,0,.55);border-radius:28px;padding:clamp(20px,3vw,32px);color:var(--bg);min-height:420px;display:flex;flex-direction:column}
-.hud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;font-weight:800;font-size:14px;margin-bottom:18px}
-.pips{display:flex;gap:6px}.pip{width:26px;height:8px;border-radius:9px;background:rgba(0,0,0,.18)}.pip.d{background:var(--bg)}
+.play .intro{font-size:15px}
+.rcard{height:min(640px,84svh);display:flex;flex-direction:column;overflow:auto;transition:background .2s}
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:800;font-size:14px;margin-bottom:12px}
+.pips{display:flex;gap:6px;margin-right:auto}.pip{width:24px;height:8px;border-radius:9px;background:rgba(0,0,0,.18)}.pip.d{background:var(--bg)}
 .tagl{background:rgba(0,0,0,.14);border-radius:999px;padding:4px 12px}
-.hsc{font:400 26px/1 "Bebas Neue",Impact,sans-serif;margin-left:auto}
-.quote{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.3;margin-bottom:8px;text-wrap:balance}
-.src{font-size:14px;font-weight:600;opacity:.8;margin-bottom:18px}.src a{color:inherit}
-.ask{font-weight:800;margin-bottom:10px}
-.opts{display:grid;gap:10px;margin-top:auto}
-.opt{min-height:52px;border:0;border-radius:16px;background:rgba(0,0,0,.14);color:var(--bg);font-weight:700;font-size:16px;text-align:left;padding:12px 16px}
+.hsc{font:400 24px/1 "Bebas Neue",Impact,sans-serif}
+.lbl{font-size:13px;font-weight:600;opacity:.8}
+.quote{font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.25;margin:2px 0 6px;text-wrap:balance}
+.src{font-size:13px;font-weight:600;opacity:.8;margin-bottom:12px}.src a{color:inherit}
+.ask{font-weight:800;margin-bottom:8px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt{min-height:58px;border:0;border-radius:14px;background:rgba(0,0,0,.14);color:var(--bg);font-weight:700;font-size:14px;line-height:1.25;text-align:left;padding:10px 12px}
 .opt:hover:not(:disabled){background:rgba(0,0,0,.24)}.opt:disabled{cursor:default}
 .opt.right{background:var(--bg);color:var(--lime)}.opt.wrong{background:rgba(0,0,0,.3);text-decoration:line-through}
-.rev{margin-top:16px;background:var(--bg);color:var(--ink);border-radius:18px;padding:16px 18px}
-.rev b{display:block;color:var(--lime);font-size:13px;margin-bottom:6px}
-.rev p{margin:0 0 8px}.rev .fix{color:var(--yel);font-weight:600}
-.rev img{width:92px}
-.nxt{margin-top:14px;align-self:flex-start;background:var(--bg);color:var(--ink)}
-
-@media(max-width:820px){.arena{grid-template-columns:1fr}.side{display:flex}}
+.rev{margin-top:12px;background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 16px;font-size:14px;flex:1;display:flex;flex-direction:column}
+.rev.wait{background:rgba(0,0,0,.08);color:inherit;opacity:.7;justify-content:center;align-items:center;text-align:center;font-weight:600}
+.rev b{display:block;color:var(--lime);font-size:13px;margin-bottom:4px}
+.rev p{margin:0 0 6px}.rev .fix{color:var(--yel);font-weight:600}
+.rev .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.rev .btn{background:var(--lime);color:var(--bg);min-height:42px}
+.big{font:400 clamp(56px,7vw,88px)/1 "Bebas Neue",Impact,sans-serif;margin:6px 0}
+.rx{display:none}
+@media(max-width:899px){.play.screen{padding-bottom:28px;align-items:flex-start}.play .wrap{grid-template-columns:1fr;gap:12px}.play .intro{display:none}.rcard{height:auto;min-height:900px;overflow:visible}.opts{grid-template-columns:1fr;gap:6px}.opt{min-height:42px;padding:8px 12px}.quote{font-size:19px}
+ .rev{position:relative;padding-right:96px}.rx{display:block;position:absolute;right:-6px;bottom:0;width:84px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));transform:rotate(4deg);transform-origin:50% 100%}
+ body.ingame #me{opacity:0}}
 </style>
-<section class="band play" id="game"><div class="wrap">
-  <h2 class="typed">Fixed, or just replied to?</h2>
-  <p class="intro">Four rounds, all from your own players' reviews this year. Read each one and guess what the next player who reads it would see. No timer. I checked every answer on the store page and in the app.</p>
-  <div class="peekwrap" style="margin-top:200px;--ph:250px;--phm:180px;--r:7deg"><img class="peek" style="right:8%;bottom:calc(100% - 44px)" id="react" src="s/mirror.webp" alt="Jiya, reacting to your answers"><div class="rcard" id="rcard" aria-live="polite"></div></div>
+<section class="screen play" id="game" data-me="mirror"><div class="wrap">
+  <div>
+    <h2 class="typed">Fixed, or just replied to?</h2>
+    <p class="intro muted">Four rounds, all from your own players' reviews this year. Read each one and guess what the next player who reads it would see. No timer. I checked every answer on the store page and in the app.</p>
+  </div>
+  <div class="rcard box" id="rcard" style="--c:var(--lime)" aria-live="polite"></div>
 </div></section>
 
 <style>
-.me .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.me .rows{gap:22px}.me h3{font-size:30px;margin-bottom:8px}
-.me p{margin:0;font-weight:500}
-@media(max-width:760px){.me .rows{grid-template-columns:1fr}}
+.me .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.me article{font-size:15px}.me p{margin:0;font-weight:500}
+@media(max-width:899px){.me .rows{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px}.me article{scroll-snap-align:start}}
 </style>
-<section class="band me"><div class="wrap">
+<section class="screen me" data-me="thumbs" data-say="all true, btw"><div class="wrap">
   <h2>Why I'd catch what slips</h2>
   <div class="rows">
     <article class="box" style="--c:var(--blue)"><h3>Picked up fast</h3><p>At Tap Capital I was fast-tracked from intern to the special projects team within four months.</p></article>
     <article class="box" style="--c:var(--yel)"><h3>Owned a new business line, end to end</h3><p>Tap's first institutional partnership: finding and assessing the partner, launch, day-to-day operations and the P&amp;L. The operating system I built for it, from pipeline tracking to monthly reconciliations and reporting, became the playbook for every partnership after.</p></article>
-    <article class="box" style="--c:var(--coral)"><h3>Turned judgement into rules</h3><p>I codified the criteria of 20+ partner institutions into a rules-based engine, so cases got matched without an expert reviewing each one. Same instinct as the rounds above: nothing should depend on someone remembering.</p></article>
+    <article class="box" style="--c:var(--coral)"><h3>Turned judgement into rules</h3><p>I codified the criteria of 20+ partner institutions into a rules-based engine, so cases got matched without an expert reviewing each one. Same instinct as the rounds: nothing should depend on someone remembering.</p></article>
     <article class="box" style="--c:var(--green)"><h3>Close to the founders</h3><p>Investor pre-reads, fundraising outreach, competitive research across 12+ companies and new-market projects, working directly with Tap's founders.</p></article>
   </div>
 </div></section>
 
 <style>
-.why .box{--c:var(--lav)}@media(min-width:600px){.why .popbox{padding-right:30%!important}}
-.why .grid{display:block;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-.why .big{font-size:clamp(19px,2.2vw,23px);font-weight:600}
-.why .doc{background:var(--bg);color:var(--ink);border-radius:22px;padding:22px}
-.why .doc b{color:var(--lime)}.why .doc p{color:var(--mute);margin-bottom:6px}
-@media(max-width:760px){.why .grid{grid-template-columns:1fr}}
+.why .box{--c:var(--lav);max-width:820px}
+.why .lead{font-size:clamp(18px,1.9vw,22px);font-weight:600}
 </style>
-<section class="band why"><div class="wrap box popbox" style="margin-top:60px"><div class="grid">
-  <div>
-    <h2>Why Matiks</h2>
-    <p class="big">I'm a little obsessed with games (especially NYT Wordle) that make me think better or sharpen a skill. I solve puzzles every single day. I want to work on something that feels like part of life, not a chore, and Matiks is exactly that.</p>
-    <p>Jelo is invite-only, and I haven't been able to try it yet. If this page earns me an invite, I'll send you my first game within a day.</p>
-    <p>I've also started designing my own puzzle game this month. It's still a doc, and it's already sent me into research papers on how people learn to think differently.</p>
-  </div>
-</div><div class="pop" style="--w:26%;--x:2%;--r:-4deg"><img src="s/fist.webp" alt="Jiya smiling, chin on her fist"></div></div></section>
+<section class="screen why" data-me="fist"><div class="wrap"><div class="box">
+  <h2>Why Matiks</h2>
+  <p class="lead">I'm a little obsessed with games (especially NYT Wordle) that make me think better or sharpen a skill. I solve puzzles every single day. I want to work on something that feels like part of life, not a chore, and Matiks is exactly that.</p>
+  <p>Jelo is invite-only, and I haven't been able to try it yet. If this page earns me an invite, I'll send you my first game within a day.</p>
+  <p>I've also started designing my own puzzle game this month. It's still a doc, and it's already sent me into research papers on how people learn to think differently.</p>
+</div></div></section>
 
 <style>
-.end .box{--c:var(--lime);display:block;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
+.end .box{--c:var(--lime);max-width:820px}
+.end h2{font-size:clamp(44px,6vw,76px)}
 .end .btn{background:var(--bg);color:var(--lime)}
-
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-@media(max-width:760px){.end .box{grid-template-columns:1fr}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 </style>
-<section class="band end"><div class="wrap box popbox" style="margin-top:60px">
-  <div>
-    <h2>Next round: a 20-minute call</h2>
-    <div class="cta"><a class="btn" href="mailto:jiyachourasia04@gmail.com?subject=Next%20round">Email me</a><button class="btn" id="copym" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/jiya-chourasia" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="Jiya-Chourasia-Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
-  </div>
-  <div class="pop" style="--w:34%;--x:2%;--r:3deg"><img src="s/smile.webp" alt="Jiya smiling, a flower in her hair"></div>
-</div></section>
+<section class="screen end" data-me="smile"><div class="wrap"><div class="box">
+  <h2>Next round: a 20-minute call</h2>
+  <div class="cta"><a class="btn" href="mailto:jiyachourasia04@gmail.com?subject=Next%20round">Email me</a><button class="btn" id="copym" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/jiya-chourasia" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="Jiya-Chourasia-Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+</div></div></section>
+
+<div id="me" aria-hidden="true"><div id="say">psst, solve me</div><img id="meimg" src="s/gate.webp" alt=""></div>
 
 <script>
 {
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;io.unobserve(e.target);type(e.target)}},{threshold:.4});
+const H=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tio=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;tio.unobserve(e.target);type(e.target)}},{threshold:.4});
 function type(el){if(reduce)return;const t=el.dataset.t;el.textContent='';let k=0;const step=()=>{el.textContent=t.slice(0,++k)+(k<t.length?'▍':'');if(k<t.length)setTimeout(step,38)};step()}
-document.querySelectorAll('.typed').forEach(el=>{el.dataset.t=el.textContent;if(!reduce){el.style.minHeight=el.offsetHeight+'px'}io.observe(el)});
+document.querySelectorAll('.typed').forEach(el=>{el.dataset.t=el.textContent;if(!reduce)el.style.minHeight=el.offsetHeight+'px';tio.observe(el)});
+
+const me=document.getElementById('me'),meimg=document.getElementById('meimg');
+let gameFace='mirror';
+const SAY={gate:'psst, solve me',peace:'hi there!',oops:'just looking 👀',mirror:'your guess?',thumbs:'nailed it!',pout:'nope 😬',fist:'puzzle nerd, hi',smile:'your move!'},say=document.getElementById('say');
+Object.values({a:'gate',b:'peace',c:'oops',d:'mirror',e:'thumbs',f:'pout',g:'fist',h:'smile'}).forEach(n=>{const i=new Image();i.src='s/'+n+'.webp'});
+let cur='gate',curLine=SAY.gate,want=null,busy=false;say.textContent=curLine;
+function setMe(n,line){want=[n,line||SAY[n]];if(!busy)swap()}
+function swap(){if(!want)return;const [n,t]=want;want=null;if(n===cur&&t===curLine)return;
+ busy=true;const sameFace=n===cur;cur=n;curLine=t;
+ if(reduce){meimg.src='s/'+n+'.webp';say.textContent=t;busy=false;return swap()}
+ me.classList.remove('in');me.classList.add(sameFace?'hush':'out');
+ setTimeout(()=>{const go=()=>{say.textContent=t;me.classList.remove('out','hush');void me.offsetWidth;me.classList.add(sameFace?'talk':'in');setTimeout(()=>{busy=false;me.classList.remove('talk');swap()},sameFace?320:620)};
+  if(sameFace)return go();meimg.src='s/'+n+'.webp';(meimg.decode?meimg.decode():Promise.resolve()).catch(()=>{}).then(go)},sameFace?120:300)}
+const sio=new IntersectionObserver(es=>{for(const e of es){if(e.target.id==='game')document.body.classList.toggle('ingame',e.isIntersecting);if(e.isIntersecting){setMe(e.target.id==='game'?gameFace:e.target.dataset.me||'gate',e.target.dataset.say)}}},{threshold:[.3,.55]});
+document.querySelectorAll('section.screen').forEach(s=>sio.observe(s));
 
 const N=4,nums={0:1,9:2,7:3,14:4},last=4;
 const zip=document.getElementById('zip'),msg=document.getElementById('zmsg');
@@ -215,14 +214,14 @@ function add(i){if(solved)return;
  if(nums[i]&&nums[i]!==nextNum()){msg.textContent=`Not yet. Get to ${nextNum()} first.`;return}
  path.push(i);msg.textContent='';paint();
  if(path.length===N*N){if(nextNum()>last&&nums[path[path.length-1]]===last)win();else msg.textContent='Every square, but the numbers are out of order.'}}
-function unlock(){document.documentElement.classList.remove('locked')}
-function win(){solved=true;zip.classList.add('done');msg.textContent='Unlocked. Scroll on.';unlock();setTimeout(()=>document.getElementById('hello').scrollIntoView({behavior:reduce?'auto':'smooth'}),900)}
+function go(){H.classList.remove('locked');setTimeout(()=>document.getElementById('hello').scrollIntoView({behavior:reduce?'auto':'smooth'}),60)}
+function win(){solved=true;zip.classList.add('done');msg.textContent='Unlocked. Scroll on.';setTimeout(go,700)}
 const at=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.closest('.cell')?+el.closest('.cell').dataset.i:-1};
 zip.addEventListener('pointerdown',e=>{down=true;const i=at(e);if(i>=0)add(i)});
 zip.addEventListener('pointermove',e=>{if(!down)return;const i=at(e);if(i>=0)add(i)});
-addEventListener('pointerup',()=>down=false);
-document.getElementById('zreset').onclick=()=>{if(solved)return;path=[];paint();msg.textContent=''};
-document.getElementById('zskip').onclick=()=>{msg.textContent='Fine. Your secret is safe.';unlock();document.getElementById('hello').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+addEventListener('pointerup',()=>down=false);addEventListener('pointercancel',()=>down=false);
+document.getElementById('zreset').onclick=()=>{solved=false;down=false;path=[];zip.classList.remove('done');paint();msg.textContent='Fresh start. Begin on 1.'};
+document.getElementById('zskip').onclick=()=>{msg.textContent='Fine. Your secret is safe.';go()};
 
 const AS='https://apps.apple.com/us/app/matiks-brain-games-puzzles/id6738620563?see-all=reviews&platform=iphone',GP='https://play.google.com/store/apps/details?id=com.matiks.app&hl=en';
 const O=['A reply saying it\'s fixed','No reply, but fixed in the app','A reply, then nothing after it'];
@@ -236,28 +235,28 @@ const R=[
  {c:'--green',tag:'Ratings',q:'Crushes Mind Snap duels but gets crushed in Flash Anzan at the same rating. One rating doesn\'t fit both.',src:'App Store (US), May',find:'titled "Love it"',u:AS,a:1,
   what:'Fixed! Duels now each have their own rating, Mind Snap and Flash Anzan included. But the review has no reply, so anyone reading it still thinks it\'s broken.',fix:'When something ships, I\'d reply on the review that asked for it. A fix nobody hears about only does half its job.'}
 ];
-const card=document.getElementById('rcard'),react=document.getElementById('react');
+const card=document.getElementById('rcard');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let r=-1,right=0;
 const pips=()=>'<div class="pips">'+R.map((_,k)=>`<span class="pip ${k<r?'d':''}"></span>`).join('')+'</div>';
-function start(){card.style.background='var(--lime)';card.innerHTML=`<div class="hud">${pips()}<span class="tagl">4 rounds</span></div><div class="quote" style="font:400 clamp(44px,6vw,64px)/1 'Bebas Neue',Impact,sans-serif">Ready?</div><p style="font-weight:500">Each round is a real review. Guess what the next player who reads it would see: a fix, a silent fix, or just a reply.</p><button class="btn nxt" id="go">Start round 1</button>`;document.getElementById('go').onclick=next}
-function next(){r++;if(r>=R.length)return end();const x=R[r];react.src='s/mirror.webp';
- card.style.background=`var(${x.c})`;
- card.innerHTML=`<div class="hud">${pips()}<span class="hsc">${right}/4 right</span><span class="tagl">${esc(x.tag)}</span></div><div class="src" style="margin-bottom:6px">A player says, in short:</div><div class="quote">${esc(x.q)}</div><div class="src">${esc(x.src)} · <a href="${x.u}" target="_blank" rel="noopener">read it</a>, ${esc(x.find)}</div><div class="ask">What does the next player who reads this review see?</div><div class="opts">${O.map((t,k)=>`<button class="opt" data-k="${k}">${esc(t)}</button>`).join('')}</div>`;
+function face(n){gameFace=n;if(document.body.classList.contains('ingame'))setMe(n)}
+function start(){r=-1;right=0;face('mirror');card.style.setProperty('--c','var(--lime)');
+ card.innerHTML=`<div class="hud">${pips()}<span class="tagl">4 rounds</span></div><div class="big">Ready?</div><p style="font-weight:500">Each round is a real review. Guess what the next player who reads it would see: a fix, a silent fix, or just a reply.</p><div style="margin-top:auto"><button class="btn" id="go" style="background:var(--bg);color:var(--ink)">Start round 1</button></div>`;
+ document.getElementById('go').onclick=next}
+function next(){r++;if(r>=R.length)return end();const x=R[r];face('mirror');card.style.setProperty('--c',`var(${x.c})`);
+ card.innerHTML=`<div class="hud">${pips()}<span class="hsc">${right}/4 right</span><span class="tagl">${esc(x.tag)}</span></div><div class="lbl">A player says, in short:</div><div class="quote">${esc(x.q)}</div><div class="src">${esc(x.src)} · <a href="${x.u}" target="_blank" rel="noopener">read it</a>, ${esc(x.find)}</div><div class="ask">What does the next player who reads this review see?</div><div class="opts">${O.map((t,k)=>`<button class="opt" data-k="${k}">${esc(t)}</button>`).join('')}</div><div class="rev wait">Pick one. The answer shows up right here.</div>`;
  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k))}
 function pick(k){const x=R[r],ok=k===x.a;if(ok)right++;
  card.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===x.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
- const img=ok?'thumbs':'pout';react.src=`s/${img}.webp`;card.querySelector('.hsc').textContent=`${right}/4 right`;
- const d=document.createElement('div');d.className='rev';
- d.innerHTML=`<div><b>${ok?'You got it':'Not quite'}</b><p>${esc(x.what)}</p>${x.a===2?'<p>If it did get sorted privately, you\'d know. The next player reading the review wouldn\'t.</p>':''}<p class="fix">${esc(x.fix)}</p></div>`;
- let n;if(r<R.length-1){n=document.createElement('button');n.className='btn nxt';n.textContent=`Round ${r+2}`;n.onclick=next;card.append(d,n)}
- else{const w=document.createElement('div');w.style.cssText='display:flex;gap:10px;flex-wrap:wrap';w.innerHTML='<button class="btn nxt">See your score</button><button class="btn nxt">Play again</button>';n=w.firstChild;n.onclick=next;w.lastChild.onclick=again;card.append(d,w)}
- n.focus({preventScroll:true})}
-function again(){r=-1;right=0;react.src='s/mirror.webp';start()}
-function end(){card.style.background='var(--lime)';react.src=right>=3?'s/thumbs.webp':'s/pout.webp';
- card.innerHTML=`<div class="hud">${pips()}<span class="tagl">Final score</span></div><div class="quote" style="font:400 clamp(56px,8vw,88px)/1 'Bebas Neue',Impact,sans-serif">${right}/4</div><p style="font-weight:600">${right===4?'Perfect. You know your players.':right>=2?'Not bad.':'Tricky, right? That\'s the point.'}</p><p style="font:400 clamp(28px,3.4vw,40px)/1.05 'Bebas Neue',Impact,sans-serif">Three got a reply. One got a quiet fix. I'd own the step in between.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn nxt" id="again">Play again</button></div>`;
- document.getElementById('again').onclick=again}
+ face(ok?'thumbs':'pout');card.querySelector('.hsc').textContent=`${right}/4 right`;
+ const d=card.querySelector('.rev');d.className='rev';
+ d.innerHTML=`<b>${ok?'You got it':'Not quite'}</b><p>${esc(x.what)}</p>${x.a===2?'<p>If it did get sorted privately, you\'d know. The next player reading the review wouldn\'t.</p>':''}<p class="fix">${esc(x.fix)}</p><img class="rx" src="s/${ok?'thumbs':'pout'}.webp" alt=""><div class="row"><button class="btn" id="nx">${r<R.length-1?'Round '+(r+2):'See your score'}</button></div>`;
+ const nx=document.getElementById('nx');nx.onclick=next;nx.focus({preventScroll:true})}
+function end(){face(right>=3?'thumbs':'pout');card.style.setProperty('--c','var(--lime)');
+ card.innerHTML=`<div class="hud">${pips()}<span class="tagl">Final score</span></div><div class="big">${right}/4</div><p style="font-weight:600">${right===4?'Perfect. You know your players.':right>=2?'Not bad.':'Tricky, right? That\'s the point.'}</p><p style="font:400 clamp(28px,3vw,40px)/1.05 'Bebas Neue',Impact,sans-serif">Three got a reply. One got a quiet fix. I'd own the step in between.</p><div style="margin-top:auto"><button class="btn" id="again" style="background:var(--bg);color:var(--ink)">Play again</button></div>`;
+ document.getElementById('again').onclick=start}
 start();
+
 const cm=document.getElementById('copym');
 cm.onclick=async()=>{try{await navigator.clipboard.writeText('jiyachourasia04@gmail.com');cm.textContent='Copied'}catch(e){cm.textContent='jiyachourasia04@gmail.com'}setTimeout(()=>cm.textContent='Copy email',2500)};
 }
