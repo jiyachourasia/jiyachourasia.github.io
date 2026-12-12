@@ -86,7 +86,10 @@ html.locked body>section:not(.gate){display:none}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .cards article{display:flex;flex-direction:column;gap:8px;font-size:15px}
 .cards p{margin:0;font-weight:500}
-.cards .help{margin-top:auto;padding-top:10px;border-top:2px solid rgba(23,23,23,.2);font-weight:600}
+.cards .help{margin-top:auto;padding-top:12px;border-top:2px solid rgba(23,23,23,.2);display:flex;flex-direction:column;gap:6px}
+.cards .help p{font-weight:700}
+.cards .help .done{font-size:13.5px;font-weight:500;opacity:.85}
+.cards .help .k{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;opacity:.65;margin-bottom:2px}
 .cards a{color:var(--bg);font-weight:700;font-size:14px}
 @media(max-width:899px){.cards{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px}.cards article{scroll-snap-align:start}}
 </style>
@@ -95,9 +98,9 @@ html.locked body>section:not(.gate){display:none}
   <p class="say">On LinkedIn, mostly.</p>
   <p class="ps muted">P.S. I wouldn't be alarmed. It was for research purposes only. Here's what you've been up to, and where I'd take things off your plate:</p>
   <div class="cards">
-    <article class="box" style="--c:var(--lime)"><h3>$10M and a ticket to the US</h3><p>A pre-Series A led by General Catalyst, with the US as the first stop. <a href="https://techcrunch.com/2026/10/26/matiks-raises-10m-to-expand-its-math-and-puzzle-gaming-platform/" target="_blank" rel="noopener">TechCrunch</a></p><p class="help"><b>Where I'd help:</b> US launch legwork, investor updates and founder pre-reads, so you three stay on building.</p></article>
-    <article class="box" style="--c:var(--lav)"><h3>Title sponsor in Kolkata</h3><p>Your name on the World Sudoku &amp; Puzzle Championships 2026, 11 to 18 October.</p><p class="help"><b>Where I'd help:</b> the after-event loop: winner lists, prize shipping and a follow-up to every winner, so nobody's still waiting in October.</p></article>
-    <article class="box" style="--c:var(--teal)"><h3>Charging is finally on</h3><p>After three months stuck on a payment gateway's KYC. Mohan, that post was painful to read.</p><p class="help"><b>Where I'd help:</b> the Pro rollout's loose ends: checking every promised reward against the new rules, and one tracker for every vendor, approval and deadline in flight.</p></article>
+    <article class="box" style="--c:var(--lime)"><h3>$10M and a ticket to the US</h3><p>A pre-Series A led by General Catalyst, with the US as the first stop. <a href="https://techcrunch.com/2026/10/26/matiks-raises-10m-to-expand-its-math-and-puzzle-gaming-platform/" target="_blank" rel="noopener">TechCrunch</a></p><div class="help"><p><span class="k">How I'd help</span>Investor updates and pre-reads, so the US push doesn't eat your week.</p><p class="done">Done before: pre-reads, briefing notes and decks for Tap Capital's founders.</p></div></article>
+    <article class="box" style="--c:var(--lav)"><h3>Title sponsor in Kolkata</h3><p>Your name on the World Sudoku &amp; Puzzle Championships 2026, 11 to 18 October.</p><div class="help"><p><span class="k">How I'd help</span>Running events like this, and looking after the partners behind them.</p><p class="done">Done before: led PwC's campus drive at CHRIST (200+ sign-ups), and owned Tap Capital's first institutional partnership.</p></div></article>
+    <article class="box" style="--c:var(--teal)"><h3>Charging is finally on</h3><p>After three months stuck on a payment gateway's KYC. Mohan, that post was painful to read.</p><div class="help"><p><span class="k">How I'd help</span>One tracker for the Pro rollout, so promised rewards, vendors and deadlines don't slip.</p><p class="done">Done before: ran a business line's monthly reconciliations and reports at Tap Capital.</p></div></article>
   </div>
 </div></section>
 
@@ -132,7 +135,7 @@ html.locked body>section:not(.gate){display:none}
 </style>
 <section class="screen play" id="game" data-me="mirror"><div class="wrap">
   <div>
-    <h2 class="typed">Fixed, or just replied to?</h2>
+    <h2>Reviewed, Replied, Fixed?</h2>
     <p class="intro muted">Four rounds, all from your own players' reviews this year. Read each one and guess what the next player who reads it would see. No timer. I checked every answer on the store page and in the app.</p>
   </div>
   <div class="rcard box" id="rcard" style="--c:var(--lime)" aria-live="polite"></div>
@@ -241,8 +244,9 @@ let r=-1,right=0;
 const pips=()=>'<div class="pips">'+R.map((_,k)=>`<span class="pip ${k<r?'d':''}"></span>`).join('')+'</div>';
 function face(n){gameFace=n;if(document.body.classList.contains('ingame'))setMe(n)}
 function start(){r=-1;right=0;face('mirror');card.style.setProperty('--c','var(--lime)');
- card.innerHTML=`<div class="hud">${pips()}<span class="tagl">4 rounds</span></div><div class="big">Ready?</div><p style="font-weight:500">Each round is a real review. Guess what the next player who reads it would see: a fix, a silent fix, or just a reply.</p><div style="margin-top:auto"><button class="btn" id="go" style="background:var(--bg);color:var(--ink)">Start round 1</button></div>`;
- document.getElementById('go').onclick=next}
+ card.innerHTML=`<div class="hud">${pips()}<span class="tagl">4 rounds</span></div><div class="big" id="ready">Ready?</div><p style="font-weight:500">Each round is a real review. Guess what the next player who reads it would see: a fix, a silent fix, or just a reply.</p><div style="margin-top:auto"><button class="btn" id="go" style="background:var(--bg);color:var(--ink)">Start round 1</button></div>`;
+ document.getElementById('go').onclick=next;
+ const rd=document.getElementById('ready');rd.dataset.t='Ready?';if(!reduce)rd.style.minHeight=rd.offsetHeight+'px';if(document.body.classList.contains('ingame'))type(rd);else tio.observe(rd)}
 function next(){r++;if(r>=R.length)return end();const x=R[r];face('mirror');card.style.setProperty('--c',`var(${x.c})`);
  card.innerHTML=`<div class="hud">${pips()}<span class="hsc">${right}/4 right</span><span class="tagl">${esc(x.tag)}</span></div><div class="lbl">A player says, in short:</div><div class="quote">${esc(x.q)}</div><div class="src">${esc(x.src)} · <a href="${x.u}" target="_blank" rel="noopener">read it</a>, ${esc(x.find)}</div><div class="ask">What does the next player who reads this review see?</div><div class="opts">${O.map((t,k)=>`<button class="opt" data-k="${k}">${esc(t)}</button>`).join('')}</div><div class="rev wait">Pick one. The answer shows up right here.</div>`;
  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k))}
