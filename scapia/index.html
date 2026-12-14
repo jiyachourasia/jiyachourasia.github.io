@@ -165,6 +165,27 @@
   .arrival p{margin-top:12px;max-width:560px;color:var(--dk-mute)}
   .again{margin-top:16px;min-height:44px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor}
 
+  .pair{display:grid;grid-template-columns:300px minmax(0,560px);gap:40px;align-items:stretch;margin-top:44px}
+  .pair .phone{justify-self:start}
+  .bookcard{background:var(--ink);color:var(--bg);border-radius:32px;padding:30px 28px;display:flex;flex-direction:column;box-shadow:0 40px 70px -30px rgba(0,0,0,.55)}
+  .bookcard h4{font-family:var(--head);font-weight:600;font-size:26px;text-transform:uppercase;line-height:1.1;margin-top:8px}
+  .bq{margin-top:14px;color:var(--dk-mute)}
+  .choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .bk{flex:1;min-height:48px;padding:10px 16px;border-radius:999px;background:var(--acc);color:#fff;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:transform .15s}
+  .bk.alt{background:transparent;border:1.5px solid var(--dk-mute);color:var(--bg)}
+  .bk:hover{transform:translateY(-2px)}
+  .bk[aria-pressed="true"]{outline:2px solid var(--bg);outline-offset:3px}
+  .results{display:none;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  .bookcard .label{color:var(--acc)}
+  .results.on{display:grid;animation:pop .5s ease}
+  .res{border:1.5px dashed var(--dk-line);border-radius:12px;padding:14px 16px}
+  .res .mono{color:var(--dk-mute)}
+  .res b{display:block;font-family:var(--head);font-weight:600;font-size:28px;line-height:1.1;margin-top:4px}
+  .res .rs{display:block;font-size:14px;line-height:1.45;color:var(--dk-mute);margin-top:4px}
+  .res.hi{border:2px solid var(--acc)} .res.hi b{color:var(--acc)}
+  .moral{margin-top:28px;font-family:var(--head);font-weight:600;font-size:clamp(24px,3vw,34px);text-transform:uppercase;line-height:1.1;max-width:760px}
+  .accent .fine{color:rgba(255,255,255,.85)}
+  .pitch .why{max-width:760px;margin-top:14px}
   /* ---------- 03: the coin jar (on accent) ---------- */
   .pitch h3.big{font-size:clamp(30px,3.6vw,44px);margin-top:28px}
   .pitch p{margin-top:16px;max-width:520px}
@@ -210,6 +231,7 @@
   /* ---------- 05: how I work ---------- */
   .postcard{position:relative;background:var(--white);border:1px solid var(--line);padding:36px 32px 32px;box-shadow:0 20px 40px -30px rgba(20,20,20,.4)}
   .postcard::after{content:"";display:block;clear:both}
+  .flystamp{position:fixed;z-index:30;pointer-events:none;border:3px double var(--acc);color:var(--acc);background:var(--white);border-radius:8px;padding:8px 12px;font-family:var(--head);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;line-height:1;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
   .postcard p + p{margin-top:14px}
   .pstamp{float:right;width:176px;height:200px;margin:-84px -14px 14px 24px;padding:10px;background:#fff;
     -webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle at 5px 5px,transparent 3.5px,#000 4px) -5px -5px/10px 10px border-box;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle at 5px 5px,transparent 3.5px,#000 4px) -5px -5px/10px 10px border-box;
@@ -296,7 +318,8 @@
     .arrival.on{grid-template-columns:1fr}
     .dest{width:180px}
     .art{max-width:280px}
-    .phone{margin-top:12px}
+    .phone{margin-top:0}
+    .pair{grid-template-columns:300px minmax(0,1fr)}
     .stamp{right:24px;top:auto;bottom:250px}
   }
   @media (max-width:700px){
@@ -318,6 +341,7 @@
     .row .side{grid-column:2}
     .game{padding:22px 18px}
     .wallet{gap:22px} .wallet b{font-size:32px}
+    .results.on{grid-template-columns:1fr}
     .journey{grid-template-columns:1fr;gap:22px}
     .journey::before{left:11px;right:auto;top:12px;bottom:12px;border-top:none;border-left:2px dashed var(--dk-line)}
     .journey .progress,.journey .plane{display:none}
@@ -325,6 +349,9 @@
     .dot{position:absolute;left:0;top:2px}
     .stop .k{margin-top:0}
     .phone{width:min(300px,100%)}
+    .pair{grid-template-columns:1fr;gap:24px}
+    .pair .phone{justify-self:center}
+    .bookcard{padding:24px 20px}
     .flaps{grid-template-columns:1fr}
     .flaps > div + div{border-left:none;border-top:1px solid var(--dk-line)}
     .flap i{font-size:38px}
@@ -336,7 +363,7 @@
     .wheel.l{left:30px} .wheel.r{right:30px}
     .peep{width:120px;right:24px;bottom:calc(100% - 30px)}
     .peep .say{font-size:12px}
-    .pstamp{width:132px;height:152px;margin:-64px -12px 10px 16px}
+    .pstamp{width:96px;height:112px;margin:-56px -10px 8px 12px}.pmark{display:none}
     .pmark{right:100px;top:-40px;width:76px;height:76px;font-size:8px}
     .passport{right:12px;bottom:12px}
     footer{padding-bottom:96px}
@@ -356,14 +383,13 @@
 </div>
 
 <header class="hero">
-  <div class="ghost" aria-hidden="true">SPEND → GO</div>
+  <div class="ghost" aria-hidden="true">BLR → GOKARNA</div>
   <div class="wrap">
     <div class="hero-grid">
       <div>
         <span class="label">Founders Office · Bengaluru</span>
-        <h1 aria-label="“The way you spend, changes now.”"><span class="w" style="--i:0">“The</span> <span class="w" style="--i:1">way</span> <span class="w" style="--i:2">you</span> <span class="w a" style="--i:3">spend,</span> <span class="w" style="--i:4">changes</span> <span class="w" style="--i:5">now.”</span></h1>
-        <p class="src">— the first line on scapia.cards</p>
-        <p class="lede">The card gets people in, but the trip is what Scapia really sells. Below: what a year on the card adds up to, and one idea I'd pitch.</p>
+        <h1 aria-label="You're 3 months from Gokarna."><span class="w" style="--i:0">You're</span> <span class="w" style="--i:1">3</span> <span class="w" style="--i:2">months</span> <span class="w" style="--i:3">from</span> <span class="w a" style="--i:4">Gokarna.</span></h1>
+        <p class="lede">That's the message I'd want every Scapia user to see. The card gets people in, but the trip is what Scapia really sells.</p>
         <div class="cta">
           <a class="btn solid" href="mailto:jiyachourasia04@gmail.com">Email me</a>
           <a class="text" href="Jiya-Chourasia-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -391,13 +417,7 @@
           </div>
         </div>
         <nav class="stub" aria-label="Sections">
-          <span class="mono">Read in 3 min</span>
-          <ol>
-            <li><a href="#why"><span>01</span>Why Scapia</a></li>
-            <li><a href="#idea"><span>02</span>One idea</a></li>
-            <li><a href="#bring"><span>03</span>What I'd bring</a></li>
-            <li><a href="#how"><span>04</span>How I work</a></li>
-          </ol>
+          <span class="mono">Read in 2 min</span>
           <div class="barcode" aria-hidden="true"></div>
         </nav>
       </div>
@@ -411,73 +431,20 @@
 
 <main>
 
-<section id="why" class="dark">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <span class="label">01 · Why Scapia</span>
-        <h2>Spending, turned into <span class="a">trips</span></h2>
-      </div>
-      <p class="intro">Every swipe earns coins, and the coins pay for trips. Tap through a normal year of spending in Bengaluru and see where it gets you. The numbers use Scapia's published rates.</p>
-    </div>
-
-    <div class="game" id="game">
-      <div class="game-top">
-        <div class="wallet" aria-live="polite">
-          <div><span>Spent</span><b id="spent">₹0</b></div>
-          <div><span>Coins</span><b id="coins">0</b></div>
-          <div class="hi"><span>Worth</span><b id="worth">₹0</b></div>
-        </div>
-        <button class="swipe" id="swipe" type="button"><span class="card-ico" aria-hidden="true"></span><span id="swipeLabel">Swipe a month</span></button>
-      </div>
-      <p class="receipt" id="receipt">Each swipe is one month of normal spending: rent aside, everything else on the card.</p>
-
-      <ol class="journey">
-        <span class="progress" id="progress" aria-hidden="true"></span>
-        <svg class="plane" id="plane" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg>
-        <li class="stop"><span class="dot"></span><span class="k">Stop 1 · Spend</span><h3>Everyday swipes</h3><p>10% back as coins on card spends, 5% on UPI.</p></li>
-        <li class="stop"><span class="dot"></span><span class="k">Stop 2 · Earn</span><h3>Coins land</h3><p>On statement day. 5 coins are worth ₹1.</p></li>
-        <li class="stop"><span class="dot"></span><span class="k">Stop 3 · Book</span><h3>An overnight bus</h3><p>Worth ₹1,765 in coins: a sleeper out of Bengaluru, one of 1,000+ operators.</p></li>
-        <li class="stop"><span class="dot"></span><span class="k">Arrival · Go</span><h3>A stay by the sea</h3><p>Worth ₹3,000: a night somewhere from 5 lakh+ stays, paid fully in coins.</p></li>
-      </ol>
-
-      <div class="arrival" id="arrival" aria-live="polite">
-        <div>
-          <span class="label">Trip unlocked</span>
-          <h3>Destination: <span>the sea.</span></h3>
-          <p>Four months of normal spending paid for a trip.</p>
-          <button class="again" id="again" type="button">Start the year again</button>
-        </div>
-        <figure class="dest">
-          <img src="../assets/art-wave.jpg" alt="Watercolour painting of a breaking wave, by Jiya" width="220" height="293" loading="lazy">
-          <figcaption>Painted by me</figcaption>
-        </figure>
-      </div>
-    </div>
-    <p class="fine">The maths: Scapia's published rates, read Dec 2026. 10% back in coins on card spends (5% on UPI), 5 coins = ₹1, so ₹100 spent on the card earns ₹2 to travel with. Some spend categories don't earn. Prices are examples.</p>
-  </div>
-</section>
-
 <section id="idea" class="accent pitch">
-  <div class="wrap split">
-    <div>
-      <span class="label">02 · One idea I'd pitch</span>
-      <h2>Make 2% feel like a place</h2>
-      <p class="intro">Playing with the numbers in the game above, one thing stood out: 2% back is hard to feel. A countdown to a real place is easy to feel.</p>
-      <h3 class="big">A gullak: “you're 3 months from Gokarna.”</h3>
-      <p>Let people pick a trip they actually want, then show their coins as a gullak filling up toward it, with a date. Every swipe stops being 2% back and becomes one step closer to somewhere.</p>
-      <p>Why it works: people try harder when a goal looks close. It's why “add ₹49 more for free delivery” gets people to add something to the cart. A gullak shows people how close their trip is.</p>
-      <ul class="why">
-        <li><span aria-hidden="true">1</span>It turns the card into a reason to book on Scapia.</li>
-        <li><span aria-hidden="true">2</span>The trip they picked tells Scapia what to recommend next.</li>
-        <li><span aria-hidden="true">3</span>It's shareable. “3 months to Gokarna” is a story people tell friends.</li>
-      </ul>
-    </div>
-    <div class="phone" aria-label="Mock-up of the gullak idea">
-      <div class="screen">
-        <span class="label">Your trip gullak</span>
-        <h4 id="jarTitle">Gokarna, a beach stay</h4>
-        <div class="gullak" id="gullak" aria-hidden="true">
+  <div class="wrap">
+    <h2>Make 2% feel like a place</h2>
+    <p class="intro">Scapia gives 10% back in coins, but at 5 coins to ₹1 that works out to 2% of what you spend. 2% back is hard to feel. A countdown to a real place is easy to feel.</p>
+    <h3 class="big">A gullak that fills toward a trip</h3>
+    <p>Let people pick a trip they actually want, then show their coins as a gullak filling up toward it, with a date. Every swipe stops being 2% back and becomes one step closer to somewhere.</p>
+    <p>Why it works: people try harder when a goal looks close. It's why “add ₹49 more for free delivery” gets people to add something to the cart. A gullak shows people how close their trip is.</p>
+
+    <div class="pair">
+      <div class="phone" aria-label="Mock-up of the gullak idea">
+        <div class="screen">
+          <span class="label">Your trip gullak</span>
+          <h4 id="jarTitle">Gokarna, a beach stay</h4>
+          <div class="gullak" id="gullak" aria-hidden="true">
           <svg viewBox="0 0 160 172">
             <defs>
               <clipPath id="potShape"><path d="M80 36C138 36 148 78 148 104C148 140 118 160 80 160C42 160 12 140 12 104C12 78 22 36 80 36Z"/></clipPath>
@@ -499,21 +466,43 @@
             <g><circle class="coin" cx="80" cy="44" r="7" fill="#F7F4EF" stroke="#141414" stroke-width="2"/><circle class="coin" cx="80" cy="44" r="7" fill="#F7F4EF" stroke="#141414" stroke-width="2"/><circle class="coin" cx="80" cy="44" r="7" fill="#F7F4EF" stroke="#141414" stroke-width="2"/></g>
           </svg>
         </div>
-        <span class="full"><b id="jarPct">0%</b> full</span>
-        <p class="eta" id="eta">3 months in, at ₹40k a month</p>
-        <div class="pick" role="group" aria-label="Pick a trip">
-          <button type="button" data-cost="3000" data-name="Gokarna, a beach stay" aria-pressed="true">Gokarna</button>
-          <button type="button" data-cost="1765" data-name="Hampi, overnight bus" aria-pressed="false">Hampi</button>
-          <button type="button" data-cost="9000" data-name="Delhi, a flight" aria-pressed="false">Delhi</button>
+          <span class="full"><b id="jarPct">0%</b> full</span>
+          <p class="eta" id="eta">3 months in, at ₹40k a month</p>
+          <div class="pick" role="group" aria-label="Pick a trip">
+            <button type="button" data-cost="3000" data-name="Gokarna, a beach stay" aria-pressed="true">Gokarna</button>
+            <button type="button" data-cost="1765" data-name="Hampi, overnight bus" aria-pressed="false">Hampi</button>
+            <button type="button" data-cost="9000" data-name="Delhi, a flight" aria-pressed="false">Delhi</button>
+          </div>
+        </div>
+      </div>
+      <div class="bookcard" id="bookcard">
+        <span class="label">Then, book it</span>
+        <h4 id="bookTitle">Gokarna, a beach stay · ₹3,000</h4>
+        <p class="bq">Where do you book it?</p>
+        <div class="choices" role="group" aria-label="Where do you book it?">
+          <button class="bk alt" type="button" data-pick="other">On another app</button>
+          <button class="bk" type="button" data-pick="scapia">On Scapia</button>
+        </div>
+        <div class="results" id="results" aria-live="polite">
+          <div class="res" data-r="other"><span class="mono">Another app</span><b id="rOther">You pay ₹3,000</b><span class="rs">Your coins can't be used here.</span></div>
+          <div class="res hi" data-r="scapia"><span class="mono">Scapia app</span><b id="rScapia">You pay ₹600</b><span class="rs" id="rScapiaNote"></span></div>
         </div>
       </div>
     </div>
+    <p class="moral">The gullak only pays out on Scapia. That's what brings people back to book.</p>
+
+    <span class="label" style="margin-top:56px">Why it matters</span>
+    <ul class="why">
+      <li><span aria-hidden="true">1</span>It turns the card into a reason to book on Scapia.</li>
+      <li><span aria-hidden="true">2</span>The trip they picked tells Scapia what to recommend next.</li>
+      <li><span aria-hidden="true">3</span>It's free publicity. “3 months to Gokarna” is a story people tell friends.</li>
+    </ul>
+    <p class="fine">The maths: Scapia's published rates, read Dec 2026. 10% back in coins on card spends (5% on UPI payments over ₹500), 20% on travel paid by card on the Scapia app, 5 coins = ₹1. Coins can only be used for travel booked on the Scapia app, and coins used to pay don't earn coins. The gullak assumes ₹40k a month on the card. Prices are examples.</p>
   </div>
 </section>
 
-<section id="bring" class="dark">
+<section id="bring">
   <div class="wrap">
-    <span class="label">03 · What I'd bring</span>
     <h2>A year building <span class="a">from zero</span></h2>
     <p class="intro">About a year at Tap Capital, a lending startup, working directly with the founders. Three things from that year that carry over.</p>
 
@@ -535,9 +524,15 @@
       </li>
     </ol>
 
+    <div class="postcard" style="margin-top:56px;max-width:760px">
+        <span class="pmark" aria-hidden="true">BLR<br>DEC<br>2026</span>
+        <div class="pstamp"><img src="../assets/art-flower-eyes.jpg" alt="Painting by Jiya: a woman with flowers over her eyes" width="140" height="162"></div>
+        <p>At Tap Capital I joined a department that had to be built from the ground up. There was no playbook, so I started by reaching out to companies every month to learn who would respond and which partners would turn into deals.</p>
+        <p>I learned account management by doing it, and within the year partners were coordinating through me because they trusted me to follow through.</p>
+      </div>
+
     <div class="board-wrap">
       <div class="peep" id="peep" aria-hidden="true">
-        <span class="say">psst, tap the board</span>
         <img src="../assets/art-dog-peep.png" alt="" width="480" height="430" loading="lazy">
       </div>
       <div class="board" id="board" role="button" tabindex="0" aria-label="Departures board of figures. Press to flip it again.">
@@ -548,26 +543,6 @@
           <div><div class="flap" data-v="20+" aria-hidden="true"></div><span class="sr">20+</span><span>lenders mapped into one decision engine</span></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <span class="label">04 · How I work</span>
-    <h2>Try it, write it, <span class="a">repeat</span></h2>
-    <div class="split" style="margin-top:56px">
-      <div class="postcard">
-        <span class="pmark" aria-hidden="true">BLR<br>DEC<br>2026</span>
-        <div class="pstamp"><img src="../assets/art-flower-eyes.jpg" alt="Painting by Jiya: a woman with flowers over her eyes" width="140" height="162"></div>
-        <p>At Tap Capital I joined a department that had to be built from the ground up. There was no playbook, so I started by reaching out to 150+ companies a month to learn who would respond and which partners would turn into deals.</p>
-        <p>I learned account management by doing it, and within the year partners were coordinating through me because they trusted me to follow through.</p>
-      </div>
-      <ol class="rows how-rows">
-        <li class="row"><span class="sq" aria-hidden="true">1</span><div><h3>Try an approach</h3><p>150+ companies a month, to find out who actually answers.</p></div></li>
-        <li class="row"><span class="sq" aria-hidden="true">2</span><div><h3>Write down every step</h3><p>What worked for the first partnership became a written playbook.</p></div></li>
-        <li class="row"><span class="sq" aria-hidden="true">3</span><div><h3>Do it better, again</h3><p>Every partnership after ran on that playbook, and improved it.</p></div></li>
-      </ol>
     </div>
   </div>
 </section>
@@ -610,8 +585,8 @@
     <p>Three stamps hidden on this page. Press things to collect them.</p>
     <div class="slots">
       <div class="slot" data-s="pass" style="--c:#D9401F;--t:-6deg">Boarding pass</div>
-      <div class="slot" data-s="trip" style="--c:#141414;--t:5deg">The trip</div>
-      <div class="slot" data-s="jar" style="--c:#D9401F;--t:7deg">The gullak</div>
+      <div class="slot" data-s="jar" style="--c:#141414;--t:5deg">The gullak</div>
+      <div class="slot" data-s="trip" style="--c:#D9401F;--t:7deg">The booking</div>
     </div>
     <p class="pp-done" id="ppDone">You found them all. That's the kind of attention I'd bring. <a href="mailto:jiyachourasia04@gmail.com">Say hello →</a></p>
   </div>
@@ -625,18 +600,34 @@
 
   /* passport */
   const got = new Set(), ppBtn = $('#ppBtn'), ppPanel = $('#ppPanel');
-  function stampPassport(key){
-    if (got.has(key)) return;
-    got.add(key);
+  const from = {pass:'#stampBtn', jar:'.phone', trip:'#bookcard'};
+  let closeT;
+  function land(key){
     const slot = $(`.slot[data-s="${key}"]`);
     slot.classList.add('got'); slot.textContent = '✓ ' + slot.textContent;
     $('#ppCount').textContent = got.size;
-    ppBtn.classList.remove('bump'); void ppBtn.offsetWidth; ppBtn.classList.add('bump');
+    ppBtn.classList.remove('bump','nudge'); void ppBtn.offsetWidth; ppBtn.classList.add('bump');
     if (got.size === 3) $('#ppDone').classList.add('on');
+  }
+  function stampPassport(key){
+    if (got.has(key)) return;
+    got.add(key);
+    const slot = $(`.slot[data-s="${key}"]`), name = slot.textContent;
+    ppPanel.classList.add('open'); ppBtn.setAttribute('aria-expanded', true);
+    clearTimeout(closeT); closeT = setTimeout(() => { ppPanel.classList.remove('open'); ppBtn.setAttribute('aria-expanded', false); }, got.size === 3 ? 6000 : 2600);
+    const src = $(from[key]);
+    if (calm || !src || !src.animate) { land(key); return; }
+    const a = src.getBoundingClientRect(), b = slot.getBoundingClientRect();
+    const f = document.createElement('div'); f.className = 'flystamp'; f.textContent = name; document.body.appendChild(f);
+    const fw = f.offsetWidth, fh = f.offsetHeight;
+    const x0 = Math.min(Math.max(a.left + a.width / 2 - fw / 2, 8), innerWidth - fw - 8), y0 = Math.min(Math.max(a.top + a.height / 2 - fh / 2, 8), innerHeight - fh - 8);
+    const x1 = b.left + b.width / 2 - fw / 2, y1 = b.top + b.height / 2 - fh / 2;
+    f.style.left = x0 + 'px'; f.style.top = y0 + 'px';
+    f.animate([{transform:'translate(0,0) rotate(-12deg) scale(1.4)',opacity:0},{transform:'translate(0,-30px) rotate(-6deg) scale(1.2)',opacity:1,offset:.2},{transform:`translate(${x1-x0}px,${y1-y0}px) rotate(6deg) scale(.7)`,opacity:1}],{duration:1100,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish = () => { f.remove(); land(key); };
   }
   ppBtn.addEventListener('click', () => { ppBtn.classList.remove('nudge'); const open = ppPanel.classList.toggle('open'); ppBtn.setAttribute('aria-expanded', open); });
   document.addEventListener('click', e => {
-    if (!e.target.closest('#passport') && ppPanel.classList.contains('open')) { ppPanel.classList.remove('open'); ppBtn.setAttribute('aria-expanded', false); }
+    if (!e.target.closest('#passport') && !e.target.closest('#stampBtn,.pick,.choices') && ppPanel.classList.contains('open')) { ppPanel.classList.remove('open'); ppBtn.setAttribute('aria-expanded', false); }
   });
 
   /* boarding pass stamp */
@@ -649,54 +640,23 @@
     stampPassport('pass');
   });
 
-  /* swipe game: one month per swipe; Scapia's published rates: 10% back in coins, 5 coins = ₹1 */
-  const months = [
-    ['January', 'groceries, bills, a lot of filter coffee', 38400],
-    ['February', 'a friend\'s birthday dinner', 41200],
-    ['March', 'paint, brushes and canvas', 36900],
-    ['April', 'a swimming pool pass for the summer', 44500],
-    ['May', 'the electricity bill in the heat', 39800],
-    ['June', 'monsoon, so autos everywhere', 42300],
-    ['July', 'a new phone, finally', 40100]
-  ];
-  const stops = $$('.stop'), worthAt = [0, 1000, 1765, 3000];
-  let spent = 0, coins = 0, n = 0;
-  const fmt = v => '₹' + v.toLocaleString('en-IN');
-  const worth = () => Math.floor(coins / 5);
-  function countTo(el, from, to, pre){
-    if (calm) { el.textContent = pre(to); return; }
-    const t0 = performance.now();
-    const step = t => { const k = Math.min(1, (t - t0) / 450); el.textContent = pre(Math.round(from + (to - from) * k)); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
+  /* book the trip picked in the gullak: coins only pay out on the Scapia app */
+  const SAVED = 3 * 800; let trip = {name:'Gokarna, a beach stay', cost:3000};
+  const inr = v => '₹' + v.toLocaleString('en-IN');
+  function bookText(){
+    $('#bookTitle').textContent = trip.name + ' · ' + inr(trip.cost);
+    $('#rOther').textContent = 'You pay ' + inr(trip.cost);
+    const covered = Math.min(SAVED, trip.cost), pay = trip.cost - covered;
+    $('#rScapia').textContent = 'You pay ' + inr(pay);
+    $('#rScapiaNote').textContent = pay === 0 ? 'Your gullak pays for all of it.'
+      : `Your gullak covers ${inr(covered)}. The ${inr(pay)} on the card earns 20% back, ${(pay / 5).toLocaleString('en-IN')} coins, to start the next gullak.`;
   }
-  function render(){
-    let lit = 0;
-    stops.forEach((s, i) => { const on = n >= 1 && worth() >= worthAt[i]; s.classList.toggle('lit', on); if (on) lit = i + 1; });
-    const pct = lit <= 1 ? 0 : (lit - 1) / 3;
-    $('#progress').style.width = `calc(${pct} * (100% - 24px))`;
-    $('#plane').style.left = `calc(${pct} * (100% - 24px))`;
-    return lit;
-  }
-  $('#swipe').addEventListener('click', e => {
-    if (worth() >= 3000) return;
-    const [month, what, amt] = months[n % months.length];
-    const c = Math.round(amt / 10), w0 = worth();
-    countTo($('#spent'), spent, spent + amt, fmt); countTo($('#coins'), coins, coins + c, v => v.toLocaleString('en-IN'));
-    spent += amt; coins += c; n++;
-    countTo($('#worth'), w0, worth(), fmt);
-    const b = e.currentTarget; b.classList.remove('swiping'); void b.offsetWidth; b.classList.add('swiping');
-    $('#receipt').innerHTML = `<span class="pop">${month}: ${what} · ${fmt(amt)} <span class="plus">+${c.toLocaleString('en-IN')} coins (${fmt(c / 5)})</span></span>`;
-    if (render() === 4) {
-      $('#arrival').classList.add('on'); $('#swipeLabel').textContent = 'Trip unlocked';
-      $('#receipt').innerHTML = `<span class="pop">${n} ordinary months later: <span class="plus">a night by the sea, paid in coins.</span></span>`;
-      stampPassport('trip');
-    }
-  });
-  $('#again').addEventListener('click', () => {
-    spent = coins = n = 0; $('#spent').textContent = '₹0'; $('#coins').textContent = '0'; $('#worth').textContent = '₹0';
-    $('#arrival').classList.remove('on'); $('#swipeLabel').textContent = 'Swipe a month';
-    $('#receipt').textContent = 'Each swipe is one month of normal spending: rent aside, everything else on the card.'; render();
-  });
+  bookText();
+  $$('.choices button').forEach(btn => btn.addEventListener('click', () => {
+    $$('.choices button').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+    const r = $('#results'); r.classList.remove('on'); void r.offsetWidth; r.classList.add('on');
+    setTimeout(() => stampPassport('trip'), calm ? 0 : 700);
+  }));
 
   /* gullak mock-up: ₹40k a month at 2% = ₹800 of coins a month, shown 3 months in */
   const MONTHLY = 800;
@@ -705,6 +665,7 @@
     $$('.pick button').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
     const cost = +btn.dataset.cost, months = Math.ceil(cost / MONTHLY), left = Math.max(0, months - 3);
     $('#jarTitle').textContent = btn.dataset.name;
+    trip = {name: btn.dataset.name, cost}; bookText(); $('#results').classList.remove('on'); $$('.choices button').forEach(x => x.setAttribute('aria-pressed','false'));
     const pct = Math.min(100, Math.round(3 * MONTHLY / cost * 100));
     $('#fill').style.transform = `translateY(${124 * (1 - pct / 100)}px)`; $('#jarPct').textContent = pct + '%';
     const g = $('#gullak'); g.classList.remove('shake');
