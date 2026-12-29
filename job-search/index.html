@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A job search that learns from my no's</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Oswald:wght@600&family=Bebas+Neue&family=Fraunces:wght@600&family=Cherry+Bomb+One&family=Anton&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f2f2ef);--mute:light-dark(#55554f,#b4b4ae);--plane:light-dark(#e4e4e0,#2a2a28);--line:light-dark(#111111,#f2f2ef);--acc:#ffe600;--accink:#111111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4.5vw,44px);max-width:22ch}
+p{margin:0 0 1em;max-width:64ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lede{margin-top:16px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:15px;gap:12px;flex-wrap:wrap}
+.top b{font-weight:700}
+.top nav{display:flex;gap:16px;flex-wrap:wrap}
+.top nav a{text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--acc)}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;padding:28px 0 28px}
+.intro h1{font-size:clamp(38px,6.4vw,64px)}
+.intro p{color:var(--mute);font-size:18px}
+.intro .win{grid-column:1/-1;color:var(--ink);font-size:20px;font-weight:700;border-left:6px solid var(--acc);padding-left:14px;margin:0}
+@media(max-width:860px){.intro{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<header class="wrap">
+  <div class="top"><b>Jiya Chourasia</b>
+    <nav aria-label="Sections"><a href="#map">The system</a><a href="#week">A week</a><a href="#pages">Company pages</a><a href="#reviews">How it improves</a></nav>
+  </div>
+  <div class="intro">
+    <h1>A job search that learns from my no's</h1>
+    <p>I sent 130+ applications on LinkedIn and got one interview, from the only one I had tailored. So I stopped sending more and built a system with Claude instead: it judges roles with me, keeps every company in one place, runs on its own every Monday and every evening, and helps me make each application worth reading.</p>
+    <p class="win">The tailored pages have since got me a reply from Matiks and interviews with LunyBee and Docxster.</p>
+  </div>
+</header>
+
+<style>
+#map{padding:24px 0 72px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.col h3{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.col h3 span{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--ink);color:var(--bg);font-size:13px}
+.col{position:relative}
+.col:not(:last-child)::after{content:"";position:absolute;top:44px;right:-24px;width:20px;height:2px;background:var(--line)}
+.col:not(:last-child)::before{content:"";position:absolute;top:39px;right:-26px;border:6px solid transparent;border-left:8px solid var(--line);border-right:0}
+.node{display:block;width:100%;text-align:left;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:12px 40px 12px 14px;margin-bottom:10px;cursor:pointer;min-height:64px;position:relative}
+.node b{display:block;font-weight:500;font-size:17px;line-height:1.2}
+.node small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.node::after{content:"+";position:absolute;top:10px;right:14px;font-size:20px;line-height:1}
+.node[aria-expanded=true]::after{content:"\2212"}
+.node .more{display:none;font-size:15px;line-height:1.45;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.node[aria-expanded=true] .more{display:block}
+.node[aria-expanded=true]{background:var(--acc);color:var(--accink)}
+.node[aria-expanded=true] small,.node[aria-expanded=true] .more{color:var(--accink);border-color:var(--accink)}
+.node:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.back{margin-top:6px;border:2px dashed var(--line);padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.back button{font:inherit;font-weight:500;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:8px 14px;min-height:44px;cursor:pointer}
+.back button[aria-expanded=true]{background:var(--acc);color:var(--accink)}
+.back p{flex-basis:100%;margin:0;font-size:15px;line-height:1.45}
+.back p[hidden]{display:none}
+.hint{font-size:14px;color:var(--mute);margin:0 0 16px}
+@media(max-width:960px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.col::after,.col::before{display:none}}
+@media(max-width:520px){.cols{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<section id="map">
+  <div class="wrap">
+    <p class="hint">Tap any part to see what it does.</p>
+    <div class="cols" id="cols"></div>
+    <div class="back" id="backrow"><span>Every week I review the system, and the changes I approve go back into the rules.</span><button type="button" class="node-back" id="nreview" aria-expanded="false" aria-controls="revmore">System reviews</button><p id="revmore" hidden></p></div>
+  </div>
+</section>
+
+
+
+<style>
+.days{list-style:none;margin:36px 0 0;padding:0;border-top:2px solid var(--line)}
+.days li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(0,9em);gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.days li b{font-weight:700}
+.who{font-size:13px;font-weight:700;padding:2px 10px;justify-self:start;border:2px solid var(--line)}
+.who.auto{background:var(--ink);color:var(--bg)}
+.who.me{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+@media(max-width:640px){.days li{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section id="week">
+  <div class="wrap">
+    <h2>A week in the system</h2>
+    <p class="lede">The machine does the searching, sorting and chasing. I keep the judgement and the writing.</p>
+    <ol class="days" id="days"></ol>
+  </div>
+</section>
+
+<style>
+.brief{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.card{border:2px solid var(--line)}
+.card header{display:flex;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.card header b{font-weight:700}
+.tag{background:var(--acc);color:var(--accink);padding:2px 10px;font-weight:700;font-size:14px;white-space:nowrap}
+.card .row{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:16px}
+.card .row:last-child{border-bottom:0}
+.card ul{margin:0;padding-left:18px}
+.card small{display:block;padding:10px 18px;color:var(--mute);font-size:13px;border-top:2px solid var(--line)}
+@media(max-width:860px){.brief{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.card .row{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section style="background:var(--plane)">
+  <div class="wrap brief">
+    <div>
+      <h2>Every role gets the same honest brief</h2>
+      <p class="lede">Pros, cons, the unknowns that decide it, a pay check against my floor, and a stability check from funding, revenue signals, layoffs and hiring. Then a verdict, and the one fact that would flip it. The engine is told never to inflate a fit to be encouraging.</p>
+      <p class="lede">I answer with Yes, Look closer or No and one line on why. That line can become a rule.</p>
+    </div>
+    <article class="card" aria-label="Example brief">
+      <header><b>Founder's Office · D2C brand, Bengaluru</b><span class="tag">Yes</span></header>
+      <div class="row"><b>Pros</b><ul><li>Works directly with the founders on growth and expansion</li><li>Consumer brand with a real niche, which my rules ask for</li><li>Pay sits above my floor</li></ul></div>
+      <div class="row"><b>Cons</b><ul><li>Asks for 2+ years; I have about one</li><li>A share of the work is vendor coordination</li></ul></div>
+      <div class="row"><b>Unknowns</b><ul><li>How much is strategy with the founders vs coordination?</li><li>Will they take one year of high-ownership work?</li></ul></div>
+      <div class="row"><b>Stability</b><span>Medium risk: raised in the last 12 months, fast growth claimed, burn unknown</span></div>
+      <div class="row"><b>Rules applied</b><span>Commodity brands are a No (passed). 3+ years minimum is a No (doesn't apply)</span></div>
+      <small>An example based on a real brief, with the company left out.</small>
+    </article>
+  </div>
+</section>
+
+<style>
+.dark{background:#1a1a19;color:#f2f2ef}
+.rules{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#f2f2ef;border:2px solid #f2f2ef}
+.rules li{background:#1a1a19;padding:22px}
+.rules q{display:block;font-size:19px;font-weight:500;margin-bottom:12px;quotes:none}
+.rules span{color:#c9c9c3;font-size:15px}
+@media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="dark">
+  <div class="wrap">
+    <h2>It learns only from my reasons</h2>
+    <p class="lede" style="color:#c9c9c3">The engine turns my one-line reason into a general rule, shows it to me, and adds it only after I say yes. A few of the thirty:</p>
+    <ul class="rules">
+      <li><q>Being near decisions isn't enough. I must help make them.</q><span>Roles where I'd only watch or carry out decisions now rank lower.</span></li>
+      <li><q>A good company with the wrong role is a company search, not a No.</q><span>The engine looks for a role there I could do, or tells me to reach out.</span></li>
+      <li><q>A skill gap I can learn quickly isn't a reason to say No.</q><span>Learnable gaps show up as cons, not deal-breakers.</span></li>
+      <li><q>Look closer has to name the one fact that would flip it.</q><span>A rule about the brief itself: no vague maybes.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:36px}
+.two>div{background:var(--bg);padding:22px}
+.two h3{font-size:20px;margin-bottom:12px}
+.two ol{margin:0;padding-left:20px;font-size:16px}
+.two li{margin-bottom:6px}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-top:28px}
+.gallery a{flex:0 0 min(360px,84vw);scroll-snap-align:start;text-decoration:none;border:2px solid var(--line);display:flex;flex-direction:column}
+.shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--plane)}
+.frame{position:relative;overflow:hidden}
+.frame iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+.cap em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;background:var(--acc);color:var(--accink);padding:2px 8px;margin-bottom:6px}
+.shot .big{font-size:30px;line-height:1.05}
+.shot .chips{display:flex;gap:6px}
+.shot .chips i{width:22px;height:22px;display:block;border:1px solid rgba(0,0,0,.2)}
+.cap{padding:14px 16px;border-top:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;flex:1}
+.cap b{display:block;font-weight:700;margin-bottom:4px}
+.gnav{display:flex;gap:10px;margin-top:6px}
+.gnav button{font:inherit;min-width:44px;min-height:44px;background:var(--bg);color:var(--ink);border:2px solid var(--line);cursor:pointer}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="pages">
+  <div class="wrap">
+    <h2>Company pages: an application worth reading</h2>
+    <p class="lede">For the companies I want most, I don't send a resume alone. I build a page: what I noticed, how I read the business, one idea shown rather than told, and proof I can help. A playbook keeps every page to two days, so the time goes into what's new.</p>
+    <div class="two">
+      <div><h3>Day 1: research and notice</h3><ol><li>What the company says about itself: site, app, socials, founders' posts</li><li>What others say: press, funding, reviews, competitors</li><li>Use it first-hand: sign up, play, book, search</li><li>Log everything that catches my eye, with the link</li><li>Pick one hook, one idea and one look</li></ol></div>
+      <div><h3>Day 2: build and ship</h3><ol><li>Start from my starter kit, not a blank file</li><li>Swap in the company's palette and fonts</li><li>Write the hook, the breakdown and the idea; build the interactive piece</li><li>Pick proof cards from my proof bank</li><li>Check laptop, iPhone and Android, then publish on my yes</li></ol></div>
+    </div>
+    <div class="gallery" id="gallery" tabindex="0" aria-label="Live company pages"></div>
+    <div class="gnav"><button type="button" id="gp" aria-label="Previous page">←</button><button type="button" id="gn" aria-label="Next page">→</button></div>
+  </div>
+</section>
+
+
+
+<style>
+.revs{list-style:none;margin:36px 0 0;padding:0}
+.revs li{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,1fr);gap:20px;padding:18px 0;border-top:2px solid var(--line)}
+.revs li:last-child{border-bottom:2px solid var(--line)}
+.revs time{font-weight:700}
+.revs b{display:block;font-weight:700;margin-bottom:2px}
+.revs span{color:var(--mute);font-size:16px}
+@media(max-width:700px){.revs li{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section id="reviews">
+  <div class="wrap">
+    <h2>How it improves: I review the system, not just the roles</h2>
+    <ol class="revs" id="revs"></ol>
+  </div>
+</section>
+
+<style>
+.trade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px}
+.tlist{list-style:none;margin:0;padding:0}
+.tlist li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 0;border-top:2px solid var(--line)}
+.tlist li:last-child{border-bottom:2px solid var(--line)}
+.tlist b{font-weight:700}
+.tlist span{color:var(--mute);font-size:16px}
+@media(max-width:860px){.trade{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tlist li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section style="background:var(--plane)">
+  <div class="wrap trade">
+    <h2>The choices I made, and what they cost</h2>
+    <ul class="tlist">
+      <li><b>Rules from my words, never guessed</b><span>Learning is slower, but I trust every verdict and can see why it said No.</span></li>
+      <li><b>Docs I can edit, not hidden prompts</b><span>When my view changes, I edit one line and the next run follows it.</span></li>
+      <li><b>Guardrails over reach</b><span>It misses roles that are only on LinkedIn, which I review myself. My accounts and my honesty matter more than coverage.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.guard{background:var(--acc);color:var(--accink)}
+.glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.glist div{border-top:2px solid var(--accink);padding-top:14px}
+.glist h3{font-size:18px;margin-bottom:8px;font-weight:700}
+.glist p{font-size:16px}
+@media(max-width:860px){.glist{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="guard">
+  <div class="wrap">
+    <h2>What it will never do</h2>
+    <div class="glist">
+      <div><h3>Send anything without my yes</h3><p>No application, message or email goes out until I approve that exact item. The jobs that run alone can only read email and write drafts; I send every one.</p></div>
+      <div><h3>Work around a platform</h3><p>No logins on its own, no scraping, no automation that breaks a site's rules. LinkedIn is read only with me there.</p></div>
+      <div><h3>Stretch the truth</h3><p>No invented or inflated achievements, and no page says I used a product I haven't.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{padding:72px 0 56px}
+.end p{color:var(--mute)}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.contact a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--line);text-decoration:none;font-weight:500}
+.contact a:first-child{background:var(--ink);color:var(--bg)}
+.contact a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.built{font-size:14px;margin-top:28px}
+</style>
+<footer class="end">
+  <div class="wrap">
+    <h2>What it still can't do</h2>
+    <p style="margin-top:16px">Read what a vague job description really wants. Those unknowns need a conversation with a person, so the engine lists them as questions for my first call instead of guessing.</p>
+    <h2 style="margin-top:56px">If you're building something people love, I'd like to help.</h2>
+    <div class="contact">
+      <a href="mailto:jiyachourasia04@gmail.com">jiyachourasia04@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jiya-chourasia/">LinkedIn</a>
+    </div>
+    <p class="built">Built with Claude: docs, a sheet and a dashboard, a custom skill for the briefs, three scheduled jobs, Gmail that only reads and drafts, and GitHub Pages for the company pages. The design, rules and judgement are mine.</p>
+  </div>
+</footer>
+
+<script>
+{
+const N={
+ profile:["Match profile","one doc I edit","One doc with my pay floor, the stability I need, the businesses I care about and my guardrails. Every other part reads it first."],
+ rules:["Learned rules","30 so far","Short rules written from my one-line reasons for a No. A rule goes in only after I say yes."],
+ targets:["Weekly targets","reviewed weekly","How many applications I make each week, and how deep each one goes."],
+ search:["Monday search","runs on its own","Every Monday it finds roles posted in the last week, writes a brief for each and adds them to the sheet."],
+ upkeep:["Daily upkeep","every evening","Every evening it reads my Gmail for replies, updates stages, writes follow-up drafts when they are due and writes research packs. It never sends anything."],
+ briefs:["Job-match briefs","a custom skill","A Claude skill that judges every role the same way: pros, cons, unknowns, pay, stability and a verdict."],
+ sheet:["Pipeline sheet","70+ roles","One row per role, with its stage, next step, and my verdict next to the engine's."],
+ dash:["Dashboard","reads the sheet","Shows new roles, follow-ups due and where every role stands, straight from the sheet."],
+ packs:["Research packs","18+ companies","For each Yes: what the company says, what others say, its stability and things to try myself. Every claim is linked."],
+ resumes:["Resume stack","6 versions","One resume per kind of role, kept in one kit with outreach templates."],
+ pages:["Company pages","5 live","A page for each company I want most, built in two days from a playbook. It goes live only on my yes."],
+ follow:["Applications & follow-ups","on my yes","Follow-up drafts are written for me when due. I read each one and send it myself."]
+};
+const REV="I check it most weeks. On the 1st of each month, a fuller automated review reports my pace, replies and how its verdicts matched mine, with proposed changes. Nothing changes until I approve (past reviews below).";
+const C=[["1","I decide",["profile","rules","targets"]],["2","It runs",["search","upkeep","briefs"]],["3","It keeps",["sheet","dash","packs"]],["4","I ship",["resumes","pages","follow"]]];
+const cols=document.getElementById('cols'),rb=document.getElementById('nreview'),rm=document.getElementById('revmore');
+cols.innerHTML=C.map(([n,h,ks])=>`<div class="col"><h3><span>${n}</span>${h}</h3>${ks.map(k=>`<button type="button" class="node" aria-expanded="false"><b>${N[k][0]}</b><small>${N[k][1]}</small><span class="more">${N[k][2]}</span></button>`).join('')}</div>`).join('');
+cols.addEventListener('click',e=>{const b=e.target.closest('.node');if(b)b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'))});
+rm.textContent=REV;
+rb.addEventListener('click',()=>{const o=rb.getAttribute('aria-expanded')!=='true';rb.setAttribute('aria-expanded',String(o));rm.hidden=!o});
+
+const D=[["Monday","The search finds new roles and writes a brief for each","auto"],["Monday","I mark each one Yes, Look closer or No with one line on why; new rules go in on my yes","me"],["Every evening","Upkeep reads replies, updates stages and writes research packs","auto"],["When due","Follow-up drafts appear in my Gmail","auto"],["Through the week","I send tailored applications and follow-ups myself","me"],["Every week","I review how the system is doing and adjust the rules","me"],["1st of the month","A fuller review with numbers and proposed changes","auto"]];
+document.getElementById('days').innerHTML=D.map(([d,t,w])=>`<li><b>${d}</b><span>${t}</span><span class="who ${w}">${w==='auto'?'Runs on its own':'Me'}</span></li>`).join('');
+
+const G=[
+ {n:"Scapia",u:"scapia",bg:"#F7F4EF",ink:"#141414",ac:"#D9401F",f:"'Oswald',sans-serif",big:"You're 3 months from Gokarna",idea:"A boarding-pass look for a travel card, with a gullak as the interactive idea.",c:["#F7F4EF","#141414","#D9401F"]},
+ {n:"Matiks",r:"Got a reply",u:"matiks",bg:"#171717",ink:"#ffffff",ac:"#ACF55D",f:"'Bebas Neue',sans-serif",big:"Solve this to unlock me",idea:"A puzzle to get in, then rounds built from player reviews: reviewed, replied, fixed?",c:["#171717","#ACF55D","#FFDD00","#81B2FE","#FF4948"]},
+ {n:"Docxster",r:"Led to an interview",u:"docxster",bg:"#F8F4E8",ink:"#141414",ac:"#FF3158",f:"'Cherry Bomb One',sans-serif",big:"Audiences and channels",idea:"A collage-and-doodles page, with a rewrite of one of their posts.",c:["#F8F4E8","#FF3158","#FF82B2","#FFF0A6","#B8F34A"]},
+ {n:"Karya",u:"karya",bg:"#0F0F0F",ink:"#EEEAE3",ac:"#F5D53A",f:"'Anton',Impact,sans-serif",big:"I keep founders' work moving",idea:"Research before decisions, follow-ups after meetings, and systems that stop threads being dropped.",c:["#7DCFC8","#F5D53A","#F07C8E","#A8E06C"]},
+ {n:"LunyBee",r:"Led to an interview",u:"lunybee",bg:"#F4EDDF",ink:"#141414",ac:"#D9432B",f:"'Fraunces',serif",big:"Field notes",idea:"How I read a coffee brand as four businesses feeding one loop.",c:["#F4EDDF","#D9432B","#2747B8","#5F7F4E","#F1D06B"]}
+];
+const gal=document.getElementById('gallery');
+gal.innerHTML=G.map(g=>`<a href="https://jiyachourasia.github.io/${g.u}/"><div class="shot frame"><iframe src="/${g.u}/" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no" title="Preview of my ${g.n} page"></iframe></div><div class="cap">${g.r?`<em>${g.r}</em>`:''}<b>${g.n} ↗</b>${g.idea}</div></a>`).join('');
+const step=d=>{const w=gal.querySelector('a').offsetWidth+16;gal.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('gp').addEventListener('click',()=>step(-1));
+document.getElementById('gn').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+const R=[["1 Dec","Review of 130+ LinkedIn applications","One interview, from the only tailored one. Became the rule: never a generic application."],["Early Dec","Notes outgrew themselves","Past about 50 roles, the pipeline moved into a sheet with a dashboard on top."],["23 Dec","Engine review of the briefs","Tighter rules: 3+ year minimums and technical degrees are a No; Look closer must name the deciding fact."],["Ongoing","Feedback on the brief itself","Improves the skill that writes the briefs, not my profile, so format fixes don't turn into fake preferences."]];
+document.getElementById('revs').innerHTML=R.map(([d,t,x])=>`<li><time>${d}</time><b>${t}</b><span>${x}</span></li>`).join('');
+}
+</script>
+<script>
+(()=>{const fit=()=>document.querySelectorAll('.frame').forEach(f=>{const i=f.querySelector('iframe');if(i)i.style.transform='scale('+(f.clientWidth/1280)+')'});addEventListener('resize',fit);fit();setTimeout(fit,300)})();
+</script>
+</body>
+</html>
